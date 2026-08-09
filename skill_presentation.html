@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ilmoz — Pitch Deck (Skill Standard)</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --color-primary: #3B6BFF;
+            --color-secondary: #8B5CF6;
+            --color-accent: #22D3EE;
+            --color-background: #05060A;
+            --color-card: #0F1220;
+            --color-card-border: rgba(255, 255, 255, 0.08);
+            --primitive-gradient-primary: linear-gradient(135deg, #5F90FF, #8B5CF6);
+            --typography-font-heading: 'Space Grotesk', sans-serif;
+            --typography-font-body: 'Inter', sans-serif;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background: var(--color-background);
+            color: #fff;
+            font-family: var(--typography-font-body);
+            overflow: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .slide-deck {
+            position: relative;
+            width: 100vw;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        @media (min-width: 769px) {
+            .slide-deck {
+                max-width: calc(100vh * 16 / 9);
+                max-height: calc(100vw * 9 / 16);
+                margin: auto;
+                position: absolute;
+                inset: 0;
+            }
+        }
+
+        .slide {
+            position: absolute;
+            width: 100%; height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 60px;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.4s ease, transform 0.4s ease;
+            background: var(--color-background);
+            overflow: hidden;
+        }
+
+        .slide.active { opacity: 1; visibility: visible; }
+
+        .slide-content {
+            width: 100%;
+            max-width: 1100px;
+            max-height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+        }
+
+        h1, h2, h3 { font-family: var(--typography-font-heading); }
+        .slide-title {
+            font-size: clamp(36px, 6vw, 72px);
+            background: var(--primitive-gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            line-height: 1.1;
+            font-weight: 700;
+        }
+
+        .subtitle {
+            font-size: clamp(16px, 2vw, 22px);
+            color: rgba(255, 255, 255, 0.6);
+            max-width: 700px;
+        }
+
+        /* Feature Grid Layout */
+        .slide-features {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            width: 100%;
+            margin-top: 20px;
+        }
+        .card-accent-bar {
+            background: var(--color-card);
+            border: 1px solid var(--color-card-border);
+            border-radius: 12px;
+            padding: 24px;
+            text-align: left;
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.3s;
+        }
+        .card-accent-bar::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 3px;
+            background: var(--color-primary);
+        }
+
+        /* Pricing Cards */
+        .slide-pricing {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            width: 100%;
+        }
+        .card-pricing {
+            background: var(--color-card);
+            border: 1px solid var(--color-card-border);
+            border-radius: 16px;
+            padding: 32px 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+        .card-pricing.popular {
+            border-color: var(--color-primary);
+            transform: scale(1.04);
+            box-shadow: 0 0 30px rgba(59, 107, 255, 0.2);
+        }
+
+        .metric-number {
+            font-size: clamp(32px, 4vw, 48px);
+            font-weight: 800;
+            background: var(--primitive-gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Navigation */
+        .progress-bar {
+            position: fixed;
+            top: 0; left: 0;
+            height: 3px;
+            background: var(--color-primary);
+            transition: width 0.3s;
+            z-index: 1000;
+        }
+        .nav-controls {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            z-index: 1000;
+        }
+        .nav-btn {
+            background: rgba(255,255,255,0.1);
+            border: none;
+            color: #fff;
+            width: 40px; height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 18px;
+        }
+        .nav-btn:hover { background: rgba(255,255,255,0.2); }
+        .slide-counter { color: rgba(255,255,255,0.6); font-size: 14px; }
+
+        /* Animations */
+        .slide.active .animate-fade-up {
+            animation: fadeUp 0.6s ease-out forwards;
+        }
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* PRINT STYLES FOR DIRECT PDF EXPORT */
+        @media print {
+            @page { size: 1920px 1080px; margin: 0; }
+            html, body, .slide-deck {
+                height: auto !important;
+                width: 100% !important;
+                overflow: visible !important;
+                position: static !important;
+            }
+            .slide {
+                position: relative !important;
+                opacity: 1 !important;
+                visibility: visible !important;
+                height: 1080px !important;
+                width: 1920px !important;
+                page-break-after: always !important;
+                display: flex !important;
+            }
+            .nav-controls, .progress-bar { display: none !important; }
+        }
+    </style>
+</head>
+<body>
+    <div class="progress-bar" id="progressBar"></div>
+
+    <div class="slide-deck">
+        <!-- SLIDE 1: Title -->
+        <div class="slide active">
+            <div class="slide-content animate-fade-up">
+                <span style="font-size: 12px; letter-spacing: 2px; color: var(--color-primary); text-transform: uppercase;">Pitch Deck 2026</span>
+                <h1 class="slide-title">Ilmoz</h1>
+                <p class="subtitle">O'quv markazlar uchun AI operatsion tizim (LMS & CRM)</p>
+            </div>
+        </div>
+
+        <!-- SLIDE 2: Problem -->
+        <div class="slide">
+            <div class="slide-content animate-fade-up">
+                <h2 style="font-size: 36px;">Bozordagi <span style="color: #EC4899;">Muammolar</span></h2>
+                <div class="slide-features">
+                    <div class="card-accent-bar" style="border-top-color: #EC4899;">
+                        <h3>📋 Excel va daftarlar</h3>
+                        <p style="color: rgba(255,255,255,0.6); margin-top: 8px;">Qo'lda yozish sababli ko'plab xatolar va ma'lumotlar yo'qolishi.</p>
+                    </div>
+                    <div class="card-accent-bar" style="border-top-color: #EF4444;">
+                        <h3>💸 Nazoratsiz Qarzlar</h3>
+                        <p style="color: rgba(255,255,255,0.6); margin-top: 8px;">O'quvchilar to'lovlarini hisoblash soatlab vaqt oladi.</p>
+                    </div>
+                    <div class="card-accent-bar" style="border-top-color: #F59E0B;">
+                        <h3>📅 Qog'ozdagi Jadval</h3>
+                        <p style="color: rgba(255,255,255,0.6); margin-top: 8px;">Xonalar va o'qituvchilar vaqtida ziddiyatlar kelib chiqadi.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 3: Solution -->
+        <div class="slide">
+            <div class="slide-content animate-fade-up">
+                <h2 style="font-size: 36px;">Yechim — <span style="color: var(--color-accent);">Ilmoz All-in-One</span></h2>
+                <div class="slide-features">
+                    <div class="card-accent-bar">
+                        <h3>👥 CRM & Talabalar</h3>
+                        <p style="color: rgba(255,255,255,0.6); margin-top: 8px;">Yagona raqamli baza va tarixi.</p>
+                    </div>
+                    <div class="card-accent-bar" style="border-top-color: #10B981;">
+                        <h3>💰 Moliya Nazorati</h3>
+                        <p style="color: rgba(255,255,255,0.6); margin-top: 8px;">Avto to'lovlar va qarzdorlar ro'yxati.</p>
+                    </div>
+                    <div class="card-accent-bar" style="border-top-color: #8B5CF6;">
+                        <h3>🤖 NexoGPT AI</h3>
+                        <p style="color: rgba(255,255,255,0.6); margin-top: 8px;">Sun'iy intellekt yordamida avtomatlashtirish.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 4: Chart/Traction with Chart.js -->
+        <div class="slide">
+            <div class="slide-content animate-fade-up">
+                <h2 style="font-size: 32px;">Bozor O'sishi va Prognoz</h2>
+                <div style="width: 100%; max-width: 650px; height: 320px; margin-top: 20px;">
+                    <canvas id="growthChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 5: Pricing Cards -->
+        <div class="slide">
+            <div class="slide-content animate-fade-up">
+                <h2 style="font-size: 36px;">Monetizatsiya Modeli</h2>
+                <div class="slide-pricing" style="margin-top: 20px;">
+                    <div class="card-pricing">
+                        <h3>Starter</h3>
+                        <div class="metric-number">Bepul</div>
+                        <p style="color: rgba(255,255,255,0.6);">50 tagacha o'quvchi</p>
+                    </div>
+                    <div class="card-pricing popular">
+                        <h3 style="color: var(--color-primary);">⭐ Pro</h3>
+                        <div class="metric-number">$15</div>
+                        <p style="color: rgba(255,255,255,0.6);">200 tagacha o'quvchi + AI</p>
+                    </div>
+                    <div class="card-pricing">
+                        <h3>Enterprise</h3>
+                        <div class="metric-number">$30</div>
+                        <p style="color: rgba(255,255,255,0.6);">Cheksiz o'quvchilar + Subdomain</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 6: Thank You / CTA -->
+        <div class="slide">
+            <div class="slide-content animate-fade-up">
+                <h1 class="slide-title">Rahmat!</h1>
+                <p class="subtitle">ilmozeos@gmail.com | +998 95 974 46 35 | ilmoz.uz</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <div class="nav-controls">
+        <button class="nav-btn" onclick="prevSlide()">←</button>
+        <span class="slide-counter"><span id="current">1</span> / <span id="total">6</span></span>
+        <button class="nav-btn" onclick="nextSlide()">→</button>
+    </div>
+
+    <script>
+        let current = 1;
+        const total = document.querySelectorAll('.slide').length;
+        document.getElementById('total').textContent = total;
+
+        function showSlide(n) {
+            if (n < 1) n = 1;
+            if (n > total) n = total;
+            current = n;
+            document.querySelectorAll('.slide').forEach((s, i) => {
+                s.classList.toggle('active', i === n - 1);
+            });
+            document.getElementById('current').textContent = n;
+            document.getElementById('progressBar').style.width = (n / total * 100) + '%';
+        }
+
+        function nextSlide() { showSlide(current + 1); }
+        function prevSlide() { showSlide(current - 1); }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); nextSlide(); }
+            if (e.key === 'ArrowLeft') { e.preventDefault(); prevSlide(); }
+        });
+
+        // Chart.js initialization from Skill Guidelines
+        const ctx = document.getElementById('growthChart').getContext('2d');
+        new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: ['Q1 2026', 'Q2 2026', 'Q3 2026', 'Q4 2026'],
+                datasets: [{
+                    label: 'O\'quv markazlari soni',
+                    data: [5, 25, 70, 150],
+                    borderColor: '#3B6BFF',
+                    backgroundColor: 'rgba(59, 107, 255, 0.15)',
+                    fill: true,
+                    tension: 0.4,
+                    borderWidth: 3
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: { legend: { display: false } },
+                scales: {
+                    x: { grid: { color: 'rgba(255,255,255,0.05)' }, ticks: { color: '#888' } },
+                    y: { grid: { color: 'rgba(255,255,255,0.05)' }, ticks: { color: '#888' } }
+                }
+            }
+        });
+
+        showSlide(1);
+    </script>
+</body>
+</html>
