@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="uz">
+<html lang="en">
 
 <head>
   <meta charset="UTF-8" />
@@ -99,57 +99,47 @@
     .orb3 {
       width: 300px;
       height: 300px;
-      top: 40%;
-      left: 60%;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
       background: rgba(34, 211, 238, .06);
-      animation-delay: -6s
+      animation-delay: -5s
     }
 
     @keyframes orb-float {
-      0% {
-        transform: translateY(0) scale(1)
-      }
-
-      100% {
-        transform: translateY(-40px) scale(1.06)
-      }
+      0% { transform: translate(0, 0) scale(1) }
+      100% { transform: translate(30px, 20px) scale(1.08) }
     }
 
     .orbit-ring {
       position: fixed;
       border-radius: 50%;
-      border: 1px solid var(--glass-border);
+      border: 1px solid rgba(59, 107, 255, .06);
       z-index: 1;
-      pointer-events: none
+      pointer-events: none;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%)
     }
 
-    .orbit-ring-1 {
-      width: 900px;
-      height: 900px;
-      top: -200px;
-      left: -200px;
-      animation: spin 120s linear infinite
-    }
+    .orbit-ring-1 { width: 700px; height: 700px }
+    .orbit-ring-2 { width: 1100px; height: 1100px }
 
-    .orbit-ring-2 {
-      width: 700px;
-      height: 700px;
-      bottom: -150px;
-      right: -150px;
-      animation: spin 90s linear infinite reverse
-    }
-
-    @keyframes spin {
-      to {
-        transform: rotate(360deg)
-      }
+    .progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--brand-500), var(--purple-400), var(--cyan-400));
+      z-index: 100;
+      transition: width .4s cubic-bezier(.4, 0, .2, 1)
     }
 
     .deck {
-      position: relative;
       width: 100vw;
       height: 100vh;
-      z-index: 10
+      position: relative;
+      z-index: 2
     }
 
     .slide {
@@ -162,89 +152,14 @@
       padding: 60px 80px;
       opacity: 0;
       visibility: hidden;
-      pointer-events: none;
-      z-index: 0
+      transition: none;
+      pointer-events: none
     }
 
     .slide.active {
       opacity: 1;
       visibility: visible;
-      pointer-events: auto;
-      z-index: 10
-    }
-
-    .slide-number {
-      position: absolute;
-      top: 32px;
-      left: 40px;
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: .2em;
-      text-transform: uppercase;
-      color: var(--brand-400);
-      opacity: .7
-    }
-
-    h1 {
-      font-size: clamp(2.5rem, 6vw, 5.5rem);
-      font-weight: 800;
-      line-height: .95;
-      letter-spacing: -.04em;
-      text-align: center
-    }
-
-    h2 {
-      font-size: clamp(2rem, 4vw, 3.5rem);
-      font-weight: 700;
-      line-height: 1.05;
-      letter-spacing: -.035em;
-      text-align: center;
-      margin-bottom: 24px
-    }
-
-    h3 {
-      font-size: clamp(1.2rem, 2vw, 1.6rem);
-      font-weight: 600;
-      letter-spacing: -.02em;
-      color: var(--white-80)
-    }
-
-    p,
-    li {
-      font-size: clamp(.95rem, 1.5vw, 1.15rem);
-      font-weight: 300;
-      line-height: 1.7;
-      color: var(--white-60);
-      max-width: 700px;
-      text-align: center
-    }
-
-    .text-gradient {
-      background: linear-gradient(135deg, var(--brand-400), var(--purple-400));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text
-    }
-
-    .text-gradient-animated {
-      background: linear-gradient(135deg, var(--brand-400), var(--purple-400), var(--cyan-400), var(--brand-400));
-      background-size: 300% 300%;
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-      animation: grad 6s ease infinite
-    }
-
-    @keyframes grad {
-
-      0%,
-      100% {
-        background-position: 0% 50%
-      }
-
-      50% {
-        background-position: 100% 50%
-      }
+      pointer-events: auto
     }
 
     .badge {
@@ -253,15 +168,14 @@
       gap: 8px;
       padding: 6px 16px;
       border-radius: 100px;
-      border: 1px solid var(--glass-border);
-      background: var(--glass-highlight);
-      backdrop-filter: blur(20px);
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: .15em;
-      text-transform: uppercase;
+      background: rgba(59, 107, 255, .1);
+      border: 1px solid rgba(59, 107, 255, .25);
       color: var(--brand-300);
-      margin-bottom: 28px
+      font-size: .8rem;
+      font-weight: 600;
+      letter-spacing: .05em;
+      text-transform: uppercase;
+      margin-bottom: 24px
     }
 
     .badge .dot {
@@ -269,46 +183,115 @@
       height: 6px;
       border-radius: 50%;
       background: var(--brand-400);
-      box-shadow: 0 0 8px rgba(59, 107, 255, .6);
-      animation: pulse 2s ease infinite
+      box-shadow: 0 0 8px var(--brand-400)
     }
 
-    @keyframes pulse {
-
-      0%,
-      100% {
-        opacity: 1
-      }
-
-      50% {
-        opacity: .4
-      }
+    h1 {
+      font-size: clamp(3.5rem, 7vw, 6rem);
+      font-weight: 900;
+      letter-spacing: -.03em;
+      line-height: 1.05;
+      text-align: center
     }
 
-    .subtitle-hero {
-      font-size: clamp(1rem, 1.8vw, 1.3rem);
-      font-weight: 300;
-      color: var(--white-40);
-      margin-top: 20px;
-      letter-spacing: .08em;
-      text-transform: uppercase
+    h2 {
+      font-size: clamp(2.2rem, 4vw, 3.5rem);
+      font-weight: 800;
+      letter-spacing: -.02em;
+      line-height: 1.15;
+      text-align: center;
+      margin-bottom: 16px
+    }
+
+    p.subtitle-hero {
+      font-size: clamp(1.2rem, 2vw, 1.6rem);
+      color: var(--white-60);
+      font-weight: 400;
+      text-align: center;
+      max-width: 700px;
+      margin-top: 16px;
+      line-height: 1.5
+    }
+
+    p.reveal {
+      font-size: clamp(1rem, 1.4vw, 1.2rem);
+      color: var(--white-60);
+      text-align: center;
+      max-width: 650px;
+      line-height: 1.6
+    }
+
+    .text-gradient {
+      background: linear-gradient(135deg, var(--white) 30%, var(--brand-300));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent
+    }
+
+    .text-gradient-animated {
+      background: linear-gradient(135deg, var(--white) 0%, var(--brand-300) 40%, var(--purple-400) 80%);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: textGrad 6s ease infinite alternate
+    }
+
+    @keyframes textGrad {
+      0% { background-position: 0% 50% }
+      100% { background-position: 100% 50% }
     }
 
     .glass-card {
       background: rgba(255, 255, 255, .03);
       border: 1px solid var(--glass-border);
       border-radius: 20px;
-      padding: 32px 36px;
-      backdrop-filter: blur(24px);
-      box-shadow: 0 8px 32px rgba(0, 0, 0, .45);
-      transition: transform .3s cubic-bezier(.22, 1, .36, 1), box-shadow .3s, border-color .3s;
-      cursor: default
+      padding: 32px;
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, .3), inset 0 1px 0 var(--glass-highlight);
+      transition: border-color .3s, transform .3s
     }
 
     .glass-card:hover {
-      transform: translateY(-6px) scale(1.01);
-      box-shadow: 0 20px 60px rgba(0, 0, 0, .6), 0 0 40px rgba(59, 107, 255, .1);
-      border-color: rgba(59, 107, 255, .2)
+      border-color: rgba(59, 107, 255, .3)
+    }
+
+    .problem-list {
+      list-style: none;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      width: 100%;
+      max-width: 900px;
+      margin-top: 32px
+    }
+
+    .problem-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      padding: 24px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, .02);
+      border: 1px solid var(--glass-border)
+    }
+
+    .problem-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      flex-shrink: 0
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      width: 100%;
+      max-width: 780px
     }
 
     .grid-3 {
@@ -328,220 +311,151 @@
     }
 
     .stat-number {
-      font-size: clamp(2.2rem, 5vw, 4rem);
-      font-weight: 800;
-      letter-spacing: -.03em
+      font-size: clamp(2.5rem, 4vw, 3.8rem);
+      font-weight: 900;
+      letter-spacing: -.03em;
+      line-height: 1;
+      margin-bottom: 8px
     }
 
     .stat-label {
       font-size: .85rem;
-      font-weight: 400;
-      color: var(--white-40);
-      margin-top: 4px
-    }
-
-    .problem-list {
-      list-style: none;
-      text-align: left;
-      max-width: 640px
-    }
-
-    .problem-list li {
-      text-align: left;
-      padding: 14px 0;
-      border-bottom: 1px solid rgba(255, 255, 255, .04);
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      transition: transform .3s, padding-left .3s
-    }
-
-    .problem-list li:hover {
-      padding-left: 8px
-    }
-
-    .problem-list li:last-child {
-      border-bottom: none
-    }
-
-    .problem-icon {
-      width: 36px;
-      height: 36px;
-      border-radius: 10px;
-      display: grid;
-      place-items: center;
-      font-size: 16px;
-      flex-shrink: 0
+      color: var(--white-60);
+      font-weight: 500
     }
 
     .solution-features {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 18px;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 16px;
       width: 100%;
-      max-width: 800px;
-      margin-top: 28px
+      max-width: 960px;
+      margin-top: 32px
     }
 
     .solution-feature {
       display: flex;
       align-items: center;
       gap: 14px;
-      padding: 16px 20px;
-      border-radius: 14px;
-      border: 1px solid var(--glass-border);
-      background: var(--glass-highlight);
-      transition: all .3s cubic-bezier(.22, 1, .36, 1)
-    }
-
-    .solution-feature:hover {
-      border-color: rgba(59, 107, 255, .3);
-      background: rgba(59, 107, 255, .06);
-      transform: translateX(4px)
+      padding: 20px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, .02);
+      border: 1px solid var(--glass-border)
     }
 
     .sf-icon {
-      font-size: 20px;
-      width: 40px;
-      height: 40px;
+      width: 42px;
+      height: 42px;
       border-radius: 10px;
-      display: grid;
-      place-items: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
       flex-shrink: 0
     }
 
-    .sf-text {
-      font-size: .9rem;
-      font-weight: 400;
-      color: var(--white-60);
-      text-align: left
+    .sf-title {
+      font-size: .95rem;
+      font-weight: 700;
+      color: var(--white)
     }
 
-    .sf-title {
-      font-weight: 600;
-      color: var(--white-80);
-      margin-bottom: 2px;
-      font-size: .95rem
+    .sf-text {
+      font-size: .78rem;
+      color: var(--white-40);
+      margin-top: 2px
     }
 
     .comp-table {
       width: 100%;
-      max-width: 860px;
+      max-width: 900px;
       border-collapse: separate;
       border-spacing: 0;
-      margin-top: 24px
+      margin-top: 28px;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--glass-border)
+    }
+
+    .comp-table th,
+    .comp-table td {
+      padding: 14px 20px;
+      text-align: center;
+      font-size: .85rem
     }
 
     .comp-table th {
-      font-size: .8rem;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: .12em;
-      color: var(--white-40);
-      padding: 12px 16px;
-      text-align: center;
+      background: rgba(255, 255, 255, .04);
+      font-weight: 700;
+      color: var(--white-80);
       border-bottom: 1px solid var(--glass-border)
     }
 
-    .comp-table th:first-child {
-      text-align: left
+    .comp-table th:first-child,
+    .comp-table td:first-child {
+      text-align: left;
+      font-weight: 600
+    }
+
+    .comp-table tr {
+      background: rgba(255, 255, 255, .01)
+    }
+
+    .comp-table tr:nth-child(even) {
+      background: rgba(255, 255, 255, .025)
     }
 
     .comp-table td {
-      padding: 14px 16px;
-      font-size: .95rem;
-      font-weight: 300;
-      color: var(--white-60);
-      text-align: center;
-      border-bottom: 1px solid rgba(255, 255, 255, .03);
-      transition: background .3s
+      border-bottom: 1px solid rgba(255, 255, 255, .03)
     }
 
-    .comp-table td:first-child {
-      text-align: left;
-      font-weight: 500;
-      color: var(--white-80)
+    .check { color: var(--green-400); font-weight: 700 }
+    .cross { color: rgba(255, 255, 255, .25) }
+
+    .highlight-row {
+      background: rgba(59, 107, 255, .06) !important
     }
 
-    .comp-table tr:hover td {
-      background: rgba(255, 255, 255, .02)
-    }
-
-    .comp-table tr:last-child td {
-      border-bottom: none
-    }
-
-    .comp-table .highlight-row td {
-      background: rgba(59, 107, 255, .06);
-      color: var(--white-80);
-      font-weight: 500
-    }
-
-    .comp-table .highlight-row td:first-child {
-      color: var(--brand-400);
-      font-weight: 700
-    }
-
-    .check {
-      color: var(--green-400);
-      font-size: 1.1rem
-    }
-
-    .cross {
-      color: rgba(255, 255, 255, .15);
-      font-size: 1.1rem
+    .highlight-row td {
+      font-weight: 700;
+      color: var(--white)
     }
 
     .traction-grid {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 20px;
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      margin-top: 24px;
       width: 100%;
-      max-width: 800px;
-      margin-top: 32px
+      max-width: 960px
     }
 
     .traction-slot {
-      aspect-ratio: 1.6;
+      flex: 1;
+      padding: 24px 16px;
       border-radius: 16px;
       border: 2px dashed rgba(255, 255, 255, .1);
+      text-align: center;
+      color: var(--white-40);
+      font-size: .85rem;
+      font-weight: 600;
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
-      gap: 8px;
-      font-size: .75rem;
-      font-weight: 400;
-      color: var(--white-20);
-      transition: all .4s cubic-bezier(.22, 1, .36, 1)
+      gap: 8px
     }
 
-    .traction-slot:hover {
-      border-color: var(--brand-500);
-      background: rgba(59, 107, 255, .06);
-      transform: scale(1.05);
-      color: var(--brand-300)
-    }
-
-    .slot-icon {
-      font-size: 1.6rem;
-      opacity: .3;
-      transition: opacity .3s
-    }
-
-    .traction-slot:hover .slot-icon {
-      opacity: 1
-    }
+    .slot-icon { font-size: 1.5rem; opacity: .4 }
 
     .invest-bar {
       width: 100%;
-      max-width: 700px;
-      height: 28px;
-      border-radius: 100px;
+      max-width: 800px;
+      height: 48px;
+      border-radius: 14px;
       overflow: hidden;
       display: flex;
-      margin: 32px 0 16px;
-      box-shadow: 0 0 30px rgba(59, 107, 255, .15)
+      margin-top: 24px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, .4)
     }
 
     .invest-bar div {
@@ -549,192 +463,61 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: .08em;
-      text-transform: uppercase;
+      font-size: .8rem;
+      font-weight: 800;
       color: var(--white);
-      transition: filter .3s
-    }
-
-    .invest-bar div:hover {
-      filter: brightness(1.2)
+      letter-spacing: .05em
     }
 
     .invest-legend {
-      display: flex;
-      gap: 24px;
-      justify-content: center;
-      flex-wrap: wrap;
-      margin-top: 8px
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px 32px;
+      margin-top: 20px;
+      font-size: .85rem
     }
 
     .invest-legend-item {
       display: flex;
       align-items: center;
-      gap: 8px;
-      font-size: .85rem;
-      font-weight: 400;
-      color: var(--white-60)
-    }
-
-    .invest-legend-item .ldot {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%
-    }
-
-    .code-block {
-      background: rgba(255, 255, 255, .04);
-      border: 1px solid var(--glass-border);
-      border-radius: 14px;
-      padding: 20px 32px;
-      font-family: 'SF Mono', 'Fira Code', 'JetBrains Mono', monospace;
-      font-size: 1.1rem;
-      color: var(--brand-300);
-      letter-spacing: .02em;
-      margin-top: 24px;
-      user-select: all;
-      position: relative;
-      overflow: hidden;
-      transition: border-color .3s, box-shadow .3s
-    }
-
-    .code-block::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(90deg, transparent, rgba(59, 107, 255, .04), transparent);
-      animation: shimmer 3s ease-in-out infinite
-    }
-
-    @keyframes shimmer {
-      0% {
-        transform: translateX(-100%)
-      }
-
-      100% {
-        transform: translateX(100%)
-      }
-    }
-
-    .code-block:hover {
-      border-color: rgba(59, 107, 255, .3);
-      box-shadow: 0 0 30px rgba(59, 107, 255, .1)
-    }
-
-    .team-avatar {
-      width: 120px;
-      height: 120px;
-      border-radius: 50%;
-      border: 3px solid var(--brand-500);
-      box-shadow: 0 0 40px rgba(59, 107, 255, .3), 0 0 80px rgba(59, 107, 255, .1);
-      background: linear-gradient(135deg, var(--brand-500), var(--purple-400));
-      display: grid;
-      place-items: center;
-      font-size: 48px;
-      font-weight: 800;
-      color: var(--white);
-      margin-bottom: 24px;
-      animation: avatar-pulse 3s ease-in-out infinite
-    }
-
-    @keyframes avatar-pulse {
-
-      0%,
-      100% {
-        box-shadow: 0 0 40px rgba(59, 107, 255, .3), 0 0 80px rgba(59, 107, 255, .1)
-      }
-
-      50% {
-        box-shadow: 0 0 60px rgba(59, 107, 255, .5), 0 0 120px rgba(59, 107, 255, .2)
-      }
-    }
-
-    .team-tag {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 4px 14px;
-      border-radius: 100px;
-      background: rgba(59, 107, 255, .1);
-      border: 1px solid rgba(59, 107, 255, .2);
-      font-size: .75rem;
-      font-weight: 600;
-      color: var(--brand-300);
-      margin-top: 8px;
-      transition: all .3s
-    }
-
-    .team-tag:hover {
-      background: rgba(59, 107, 255, .2);
-      transform: translateY(-2px)
-    }
-
-    .price-amount {
-      font-size: clamp(3rem, 8vw, 6rem);
-      font-weight: 900;
-      letter-spacing: -.04em
-    }
-
-    .thank-you h1 {
-      font-size: clamp(3rem, 8vw, 7rem)
-    }
-
-    .contact-row {
-      display: flex;
-      gap: 32px;
-      margin-top: 32px;
-      flex-wrap: wrap;
-      justify-content: center
-    }
-
-    .contact-item {
-      display: flex;
-      align-items: center;
       gap: 10px;
-      font-size: .95rem;
-      font-weight: 400;
-      color: var(--white-40);
-      transition: color .3s;
-      cursor: pointer
-    }
-
-    .contact-item:hover {
       color: var(--white-80)
     }
 
-    .ci-icon {
-      width: 36px;
-      height: 36px;
+    .ldot {
+      width: 10px;
+      height: 10px;
       border-radius: 50%;
-      border: 1px solid var(--glass-border);
-      display: grid;
-      place-items: center;
-      font-size: 14px;
-      transition: all .3s
+      flex-shrink: 0
     }
 
-    .contact-item:hover .ci-icon {
-      border-color: var(--brand-500);
-      background: rgba(59, 107, 255, .1)
+    .code-block {
+      background: rgba(0, 0, 0, .5);
+      border: 1px solid var(--glass-border);
+      border-radius: 14px;
+      padding: 16px 28px;
+      font-family: 'JetBrains Mono', 'Fira Code', monospace;
+      font-size: 1rem;
+      color: var(--cyan-400);
+      margin-top: 20px;
+      box-shadow: inset 0 2px 6px rgba(0, 0, 0, .4)
     }
 
     .nav-controls {
       position: fixed;
-      bottom: 32px;
+      bottom: 28px;
       left: 50%;
       transform: translateX(-50%);
+      z-index: 100;
       display: flex;
       align-items: center;
       gap: 16px;
-      z-index: 100;
-      background: rgba(10, 12, 20, .9);
-      border: 1px solid var(--glass-border);
-      border-radius: 100px;
       padding: 8px 20px;
-      backdrop-filter: blur(24px);
-      box-shadow: 0 8px 32px rgba(0, 0, 0, .5)
+      border-radius: 100px;
+      background: rgba(10, 12, 20, .8);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px)
     }
 
     .nav-btn {
@@ -742,32 +525,24 @@
       height: 36px;
       border-radius: 50%;
       border: 1px solid var(--glass-border);
-      background: transparent;
-      color: var(--white-60);
-      font-size: 16px;
+      background: rgba(255, 255, 255, .05);
+      color: var(--white);
+      font-size: 1rem;
       cursor: pointer;
-      display: grid;
-      place-items: center;
-      transition: all .3s
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background .2s
     }
 
-    .nav-btn:hover {
-      background: var(--brand-500);
-      color: var(--white);
-      border-color: var(--brand-500);
-      box-shadow: 0 0 20px rgba(59, 107, 255, .4)
+    .nav-btn:hover:not(:disabled) {
+      background: rgba(59, 107, 255, .3);
+      border-color: var(--brand-500)
     }
 
     .nav-btn:disabled {
-      opacity: .2;
+      opacity: .3;
       cursor: not-allowed
-    }
-
-    .nav-btn:disabled:hover {
-      background: transparent;
-      color: var(--white-60);
-      border-color: var(--glass-border);
-      box-shadow: none
     }
 
     .nav-dots {
@@ -779,74 +554,88 @@
       width: 8px;
       height: 8px;
       border-radius: 50%;
-      background: var(--white-10);
+      background: rgba(255, 255, 255, .2);
       border: none;
       cursor: pointer;
-      transition: all .4s cubic-bezier(.22, 1, .36, 1)
+      transition: all .3s
     }
 
     .nav-dot.active {
-      background: var(--brand-500);
-      box-shadow: 0 0 10px rgba(59, 107, 255, .5);
       width: 24px;
-      border-radius: 100px
+      border-radius: 100px;
+      background: var(--brand-500)
     }
 
     .slide-counter {
-      font-size: 12px;
-      font-weight: 500;
+      font-size: .8rem;
       color: var(--white-40);
-      letter-spacing: .1em;
-      min-width: 50px;
+      font-weight: 600;
+      min-width: 48px;
       text-align: center
     }
 
-    .progress-bar {
-      position: fixed;
-      top: 0;
-      left: 0;
-      height: 2px;
-      z-index: 200;
-      background: linear-gradient(90deg, var(--brand-500), var(--purple-400));
-      transition: width .6s cubic-bezier(.22, 1, .36, 1);
-      box-shadow: 0 0 10px rgba(59, 107, 255, .6)
+    /* Language Switcher Pill inside controls */
+    .lang-pill {
+      background: transparent;
+      border: none;
+      color: rgba(255, 255, 255, 0.4);
+      font-family: var(--font);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .lang-pill:hover {
+      color: rgba(255, 255, 255, 0.8);
+    }
+    .lang-pill.active {
+      background: rgba(59, 107, 255, 0.25);
+      color: var(--brand-300);
+      border: 1px solid rgba(59, 107, 255, 0.4);
     }
 
-    .reveal {
-      opacity: 0;
-      transform: translateY(30px)
+    .thank-you {
+      text-align: center
     }
 
-    @media(max-width:768px) {
-      .slide {
-        padding: 40px 24px
-      }
-
-      .grid-3,
-      .grid-4,
-      .solution-features {
-        grid-template-columns: 1fr
-      }
-
-      .traction-grid {
-        grid-template-columns: repeat(2, 1fr)
-      }
-
-      .contact-row {
-        flex-direction: column;
-        align-items: center
-      }
+    .contact-row {
+      display: flex;
+      gap: 24px;
+      margin-top: 36px;
+      justify-content: center
     }
 
-    /* PRINT STYLES FOR NATIVE PDF EXPORT */
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 20px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, .03);
+      border: 1px solid var(--glass-border);
+      font-size: .9rem;
+      color: var(--white-80)
+    }
+
+    .ci-icon {
+      font-size: 1.1rem
+    }
+
+    .slide-number {
+      position: absolute;
+      top: 40px;
+      left: 80px;
+      font-size: .8rem;
+      font-weight: 700;
+      letter-spacing: .1em;
+      color: var(--white-40);
+      text-transform: uppercase
+    }
+
     @media print {
-      @page {
-        size: 1920px 1080px;
-        margin: 0;
-      }
-      html, body, .deck { 
-        height: auto !important; 
-        width: auto !important;
+      body {
         overflow: visible !important; 
         position: static !important;
         display: block !important;
@@ -871,8 +660,7 @@
         padding: 60px 80px !important;
         margin: 0 !important;
       }
-      /* Hide interactive/floating elements not needed in static PDF */
-      .controls, #particles, .orb, .orbit-ring, .slide-counter, .bg-gradient { 
+      .controls, #particles, .orb, .orbit-ring, .slide-counter, .bg-gradient, .nav-controls { 
         display: none !important; 
       }
     }
@@ -892,37 +680,37 @@
   <div class="deck" id="deck">
     <!-- SLIDE 1: TITLE -->
     <section class="slide active" data-slide="0">
-      <div class="badge reveal"><span class="dot"></span>Pitch Deck 2026</div>
+      <div class="badge reveal" data-i18n="s0.badge"><span class="dot"></span>Pitch Deck 2026</div>
       <h1 class="reveal" style="margin-bottom:16px"><span class="text-gradient-animated">Ilmoz</span></h1>
-      <p class="subtitle-hero reveal">O'quv markazlar uchun AI operatsion tizim</p>
-      <p class="reveal"
+      <p class="subtitle-hero reveal" data-i18n="s0.subtitle">O'quv markazlar uchun AI operatsion tizim</p>
+      <p class="reveal" data-i18n="s0.navHint"
         style="margin-top:48px;font-size:.8rem;color:var(--white-20);letter-spacing:.15em;text-transform:uppercase">
         &#8592; &#8594; tugmalari bilan boshqaring</p>
     </section>
 
     <!-- SLIDE 2: PROBLEM -->
     <section class="slide" data-slide="1">
-      <span class="slide-number">02 / Muammo</span>
-      <h2 class="reveal">O'quv markazlar bugun <span class="text-gradient">qanday boshqariladi?</span></h2>
+      <span class="slide-number" data-i18n="s1.num">02 / Muammo</span>
+      <h2 class="reveal" data-i18n="s1.title">O'quv markazlar bugun <span class="text-gradient">qanday boshqariladi?</span></h2>
       <ul class="problem-list">
         <li class="reveal">
           <div class="problem-icon" style="background:rgba(236,72,153,.1);color:var(--pink-400)">&#x1F4CB;</div>
-          <div><strong style="color:var(--white-80)">Excel va daftarlar</strong><br><span>Talabalar, guruhlar va
+          <div><strong style="color:var(--white-80)" data-i18n="s1.p1Title">Excel va daftarlar</strong><br><span data-i18n="s1.p1Text">Talabalar, guruhlar va
               to'lovlar qo'lda yoziladi. Xatolar ko'p.</span></div>
         </li>
         <li class="reveal">
           <div class="problem-icon" style="background:rgba(239,68,68,.1);color:#ef4444">&#x1F4B8;</div>
-          <div><strong style="color:var(--white-80)">Qarzlar nazoratdan chiqadi</strong><br><span>Kim qancha qarzdor —
+          <div><strong style="color:var(--white-80)" data-i18n="s1.p2Title">Qarzlar nazoratdan chiqadi</strong><br><span data-i18n="s1.p2Text">Kim qancha qarzdor —
               buni hisoblash uchun soatlab vaqt ketadi.</span></div>
         </li>
         <li class="reveal">
           <div class="problem-icon" style="background:rgba(245,158,11,.1);color:#f59e0b">&#x1F4C5;</div>
-          <div><strong style="color:var(--white-80)">Dars jadvali qog'ozda</strong><br><span>Xonalar band yoki bo'sh —
+          <div><strong style="color:var(--white-80)" data-i18n="s1.p3Title">Dars jadvali qog'ozda</strong><br><span data-i18n="s1.p3Text">Xonalar band yoki bo'sh —
               bilish qiyin, o'zgartirish yana qiyinroq.</span></div>
         </li>
         <li class="reveal">
           <div class="problem-icon" style="background:rgba(59,107,255,.1);color:var(--brand-400)">&#x1F4CA;</div>
-          <div><strong style="color:var(--white-80)">Analitika yo'q</strong><br><span>Moliyaviy holat va o'quvchilar
+          <div><strong style="color:var(--white-80)" data-i18n="s1.p4Title">Analitika yo'q</strong><br><span data-i18n="s1.p4Text">Moliyaviy holat va o'quvchilar
               oqimi haqida ko'rsatkichlar yo'q.</span></div>
         </li>
       </ul>
@@ -930,88 +718,78 @@
 
     <!-- SLIDE 3: TEAM -->
     <section class="slide" data-slide="2">
-      <span class="slide-number">03 / Jamoa</span>
-      <h2 class="reveal" style="margin-top:-90px; margin-bottom:20px; font-weight:800; font-size:clamp(2.5rem, 4.5vw, 3.8rem);">Loyiha <span class="text-gradient">jamoasi</span></h2>
-      <div class="grid-3" style="width:100%; max-width:1020px; gap:24px; align-items:center; margin-top:10px;">
-        <!-- Abdullaziz Sobirov -->
-        <div class="glass-card reveal" style="display:flex; flex-direction:column; align-items:center; text-align:center; padding:24px 16px; min-height:300px; justify-content:center;">
-          <div class="team-avatar" style="width:70px; height:70px; font-size:24px; margin-bottom:12px; background:linear-gradient(135deg, #10b981, var(--brand-500)); border-color:#10b981; overflow:hidden;">
-            <img src="preview/member1.jpg" alt="Abdullaziz Sobirov" style="width:100%; height:100%; object-fit:cover;" />
-          </div>
-          <h3 style="color:var(--white); font-size:1.1rem; margin-bottom:2px;">Abdullaziz Sobirov</h3>
-          <p style="color:var(--brand-300); font-size:0.8rem; font-weight:600; margin-bottom:10px;">UI/UX Designer</p>
-          <p style="color:var(--white-60); font-size:0.75rem;">Foydalanuvchi interfeyslari (UI) va foydalanish tajribasi (UX) dizayneri. Mahsulot dizayni uchun javobgar.</p>
-        </div>
-
+      <span class="slide-number" data-i18n="s2.num">03 / Jamoa</span>
+      <h2 class="reveal" data-i18n="s2.title" style="margin-top:-90px; margin-bottom:20px; font-weight:800; font-size:clamp(2.5rem, 4.5vw, 3.8rem);">Loyiha <span class="text-gradient">jamoasi</span></h2>
+      <div class="grid-2" style="width:100%; max-width:820px; gap:32px; align-items:center; margin-top:10px;">
         <!-- Kamalov Nodirbek -->
-        <div class="glass-card reveal" style="display:flex; flex-direction:column; align-items:center; text-align:center; padding:32px 20px; min-height:330px; justify-content:center; transform:scale(1.08); border-color:rgba(59, 107, 255, 0.5); box-shadow:0 0 35px rgba(59, 107, 255, 0.25), 0 0 70px rgba(59, 107, 255, 0.1); z-index:2;">
+        <div class="glass-card reveal" style="display:flex; flex-direction:column; align-items:center; text-align:center; padding:32px 20px; min-height:330px; justify-content:center; transform:scale(1.04); border-color:rgba(59, 107, 255, 0.5); box-shadow:0 0 35px rgba(59, 107, 255, 0.25), 0 0 70px rgba(59, 107, 255, 0.1); z-index:2;">
           <div class="team-avatar" style="width:80px; height:80px; font-size:28px; margin-bottom:12px; border-width:4px; overflow:hidden;">
             <img src="preview/member2.jpg" alt="Kamalov Nodirbek" style="width:100%; height:100%; object-fit:cover;" />
           </div>
-          <h3 style="color:var(--white); font-size:1.25rem; margin-bottom:2px; font-weight:800;">Kamalov Nodirbek</h3>
-          <p style="color:var(--brand-300); font-size:0.85rem; font-weight:700; margin-bottom:10px;">CEO &amp; Founder, Full-Stack Dev</p>
-          <p style="color:var(--white-80); font-size:0.78rem;">Full-Stack &amp; AI Developer. Al-Xorazmiy maktabi o'quvchisi. Ilmoz arxitekturasi va NexoGPT yaratuvchisi.</p>
+          <h3 style="color:var(--white); font-size:1.25rem; margin-bottom:2px; font-weight:800;" data-i18n="s2.m2Name">Kamalov Nodirbek</h3>
+          <p style="color:var(--brand-300); font-size:0.85rem; font-weight:700; margin-bottom:10px;" data-i18n="s2.m2Role">CEO &amp; Founder, Full-Stack Dev</p>
+          <p style="color:var(--white-80); font-size:0.78rem;" data-i18n="s2.m2Text">Full-Stack &amp; AI Developer. Al-Xorazmiy maktabi o'quvchisi. Ilmoz arxitekturasi va NexoGPT yaratuvchisi.</p>
         </div>
 
         <!-- Asqar Janabaev -->
-        <div class="glass-card reveal" style="display:flex; flex-direction:column; align-items:center; text-align:center; padding:24px 16px; min-height:300px; justify-content:center;">
-          <div class="team-avatar" style="width:70px; height:70px; font-size:24px; margin-bottom:12px; background:linear-gradient(135deg, #8b5cf6, var(--brand-500)); border-color:#8b5cf6; overflow:hidden;">
+        <div class="glass-card reveal" style="display:flex; flex-direction:column; align-items:center; text-align:center; padding:32px 20px; min-height:330px; justify-content:center; border-color:rgba(139, 92, 246, 0.4); box-shadow:0 0 30px rgba(139, 92, 246, 0.15);">
+          <div class="team-avatar" style="width:80px; height:80px; font-size:28px; margin-bottom:12px; background:linear-gradient(135deg, #8b5cf6, var(--brand-500)); border-color:#8b5cf6; overflow:hidden;">
             <img src="preview/member3.jpg" alt="Asqar Janabaev" style="width:100%; height:100%; object-fit:cover;" />
           </div>
-          <h3 style="color:var(--white); font-size:1.1rem; margin-bottom:2px;">Asqar Janabaev</h3>
-          <p style="color:var(--brand-300); font-size:0.8rem; font-weight:600; margin-bottom:10px;">Cybersecurity Specialist</p>
-          <p style="color:var(--white-60); font-size:0.75rem;">Muhammad al-Xorazmiy maktabi kiberxavfsizlik o'qituvchisi. Tizim xavfsizligi va ma'lumotlar himoyasi bo'yicha maslahatchi.</p>
+          <h3 style="color:var(--white); font-size:1.25rem; margin-bottom:2px; font-weight:800;" data-i18n="s2.m3Name">Asqar Janabaev</h3>
+          <p style="color:var(--brand-300); font-size:0.85rem; font-weight:700; margin-bottom:10px;" data-i18n="s2.m3Role">Cybersecurity Specialist</p>
+          <p style="color:var(--white-80); font-size:0.78rem;" data-i18n="s2.m3Text">Muhammad al-Xorazmiy maktabi kiberxavfsizlik o'qituvchisi. Tizim xavfsizligi va ma'lumotlar himoyasi bo'yicha maslahatchi.</p>
         </div>
       </div>
     </section>
 
     <!-- SLIDE 4: SOLUTION -->
     <section class="slide" data-slide="3">
-      <span class="slide-number">04 / Yechim</span>
-      <div class="badge reveal"><span class="dot"></span>All-in-One Platform</div>
-      <h2 class="reveal"><span class="text-gradient">Ilmoz</span> — hamma narsa bitta joyda</h2>
-      <p class="reveal">O'quv markazini to'liq boshqarish uchun zamonaviy, AI-kuchli operatsion tizim</p>
+      <span class="slide-number" data-i18n="s3.num">04 / Yechim</span>
+      <div class="badge reveal" data-i18n="s3.badge"><span class="dot"></span>All-in-One Platform</div>
+      <h2 class="reveal" data-i18n="s3.title"><span class="text-gradient">Ilmoz</span> — hamma narsa bitta joyda</h2>
+      <p class="reveal" data-i18n="s3.subtitle">O'quv markazini to'liq boshqarish uchun zamonaviy, AI-kuchli operatsion tizim</p>
       <div class="solution-features">
         <div class="solution-feature reveal">
           <div class="sf-icon" style="background:rgba(59,107,255,.1);color:var(--brand-400)">&#x1F465;</div>
           <div>
-            <div class="sf-title">CRM &amp; Talabalar bazasi</div>
-            <div class="sf-text">Barcha ma'lumotlar bir joyda</div>
+            <div class="sf-title" data-i18n="s3.f1Title">CRM &amp; Talabalar bazasi</div>
+            <div class="sf-text" data-i18n="s3.f1Text">Barcha ma'lumotlar bir joyda</div>
           </div>
         </div>
         <div class="solution-feature reveal">
           <div class="sf-icon" style="background:rgba(16,185,129,.1);color:var(--green-400)">&#x1F4B0;</div>
           <div>
-            <div class="sf-title">Moliya &amp; Qarzlar</div>
-            <div class="sf-text">Avtomatik to'lov hisobi, qarz nazorati</div>
+            <div class="sf-title" data-i18n="s3.f2Title">Moliya &amp; Qarzlar</div>
+            <div class="sf-text" data-i18n="s3.f2Text">Avtomatik to'lov hisobi, qarz nazorati</div>
           </div>
         </div>
         <div class="solution-feature reveal">
           <div class="sf-icon" style="background:rgba(139,92,246,.1);color:var(--purple-400)">&#x1F4C5;</div>
           <div>
-            <div class="sf-title">Jadval &amp; Xonalar</div>
-            <div class="sf-text">Vizual jadval, ziddiyatlarni aniqlash</div>
+            <div class="sf-title" data-i18n="s3.f3Title">Jadval &amp; Xonalar</div>
+            <div class="sf-text" data-i18n="s3.f3Text">Vizual jadval, ziddiyatlarni aniqlash</div>
           </div>
         </div>
         <div class="solution-feature reveal">
           <div class="sf-icon" style="background:rgba(236,72,153,.1);color:var(--pink-400)">&#x1F4CA;</div>
           <div>
-            <div class="sf-title">Analitika &amp; Dashboard</div>
-            <div class="sf-text">Daromad va samaradorlik grafiklari</div>
+            <div class="sf-title" data-i18n="s3.f4Title">Analitika &amp; Dashboard</div>
+            <div class="sf-text" data-i18n="s3.f4Text">Daromad va samaradorlik grafiklari</div>
           </div>
         </div>
         <div class="solution-feature reveal">
           <div class="sf-icon" style="background:rgba(34,211,238,.1);color:var(--cyan-400)">&#x1F916;</div>
           <div>
-            <div class="sf-title">NexoGPT — AI Yordamchi</div>
-            <div class="sf-text">Tabiiy tilda savollar bering</div>
+            <div class="sf-title" data-i18n="s3.f5Title">NexoGPT — AI Yordamchi</div>
+            <div class="sf-text" data-i18n="s3.f5Text">Tabiiy tilda savollar bering</div>
           </div>
         </div>
         <div class="solution-feature reveal">
           <div class="sf-icon" style="background:rgba(245,158,11,.1);color:#f59e0b">&#x1F4DD;</div>
           <div>
-            <div class="sf-title">E-Jurnal &amp; Davomat</div>
-            <div class="sf-text">Bir klikda davomat, baholar</div>
+            <div class="sf-title" data-i18n="s3.f6Title">E-Jurnal &amp; Davomat</div>
+            <div class="sf-text" data-i18n="s3.f6Text">Bir klikda davomat, baholar</div>
           </div>
         </div>
       </div>
@@ -1019,13 +797,13 @@
 
     <!-- SLIDE 5: COMPETITORS -->
     <section class="slide" data-slide="4">
-      <span class="slide-number">05 / Raqobatchilar</span>
-      <h2 class="reveal">Bozordagi <span class="text-gradient">taqqoslash</span></h2>
-      <p class="reveal">Ilmoz zamonaviy texnologiya va AI bilan farqlanadi</p>
+      <span class="slide-number" data-i18n="s4.num">05 / Raqobatchilar</span>
+      <h2 class="reveal" data-i18n="s4.title">Bozordagi <span class="text-gradient">taqqoslash</span></h2>
+      <p class="reveal" data-i18n="s4.subtitle">Ilmoz zamonaviy texnologiya va AI bilan farqlanadi</p>
       <table class="comp-table reveal">
         <thead>
           <tr>
-            <th>Xususiyat</th>
+            <th data-i18n="s4.thFeature">Xususiyat</th>
             <th>Excel</th>
             <th>Eduon</th>
             <th>Modme</th>
@@ -1034,39 +812,39 @@
         </thead>
         <tbody>
           <tr>
-            <td>Zamonaviy UI/UX</td>
+            <td data-i18n="s4.r1">Zamonaviy UI/UX</td>
             <td><span class="cross">&#x2715;</span></td>
             <td><span class="check">&#x2713;</span></td>
             <td><span class="check">&#x2713;</span></td>
             <td><span class="check">&#x2713;</span></td>
           </tr>
           <tr>
-            <td>AI Yordamchi (NexoGPT)</td>
+            <td data-i18n="s4.r2">AI Yordamchi (NexoGPT)</td>
             <td><span class="cross">&#x2715;</span></td>
             <td><span class="cross">&#x2715;</span></td>
             <td><span class="cross">&#x2715;</span></td>
             <td><span class="check">&#x2713;</span></td>
           </tr>
           <tr>
-            <td>Multi-tenant subdomainlar</td>
+            <td data-i18n="s4.r3">Multi-tenant subdomainlar</td>
             <td><span class="cross">&#x2715;</span></td>
             <td><span class="cross">&#x2715;</span></td>
             <td><span class="check">&#x2713;</span></td>
             <td><span class="check">&#x2713;</span></td>
           </tr>
           <tr>
-            <td>O'zbek tilida to'liq</td>
+            <td data-i18n="s4.r4">O'zbek tilida to'liq</td>
             <td><span class="cross">&#x2715;</span></td>
             <td><span class="check">&#x2713;</span></td>
             <td><span class="check">&#x2713;</span></td>
             <td><span class="check">&#x2713;</span></td>
           </tr>
           <tr class="highlight-row">
-            <td>Narxi (oyiga)</td>
-            <td>Bepul</td>
+            <td data-i18n="s4.r5Price">Narxi (oyiga)</td>
+            <td data-i18n="s4.r5Free">Bepul</td>
             <td>~$50</td>
             <td>~$100+</td>
-            <td>Shartnomaviy</td>
+            <td data-i18n="s4.r5Custom">Shartnomaviy</td>
           </tr>
         </tbody>
       </table>
@@ -1074,59 +852,62 @@
 
     <!-- SLIDE 6: MONETIZATION -->
     <section class="slide" data-slide="5">
-      <span class="slide-number">06 / Monetizatsiya</span>
-      <h2 class="reveal">Biznes <span class="text-gradient">modeli</span></h2>
-      <p class="reveal">Individual to'lov modeli. Moslashuvchan va shartnomaviy hamkorlik</p>
+      <span class="slide-number" data-i18n="s5.num">06 / Monetizatsiya</span>
+      <h2 class="reveal" data-i18n="s5.title">Biznes <span class="text-gradient">modeli</span></h2>
+      <p class="reveal" data-i18n="s5.subtitle">Individual to'lov modeli. Moslashuvchan va shartnomaviy hamkorlik</p>
       <div class="grid-3" style="margin-top:32px">
         <div class="glass-card reveal" style="text-align:center">
           <div
-            style="font-size:.75rem;font-weight:600;letter-spacing:.1em;color:var(--white-40);text-transform:uppercase;margin-bottom:12px">
+            style="font-size:.75rem;font-weight:600;letter-spacing:.1em;color:var(--white-40);text-transform:uppercase;margin-bottom:12px"
+            data-i18n="s5.c1Badge">
             Pilot Bosqichi</div>
-          <div class="stat-number text-gradient">Bepul</div>
-          <div class="stat-label" style="margin-bottom:16px">Sinov va Sozlash</div>
-          <p style="text-align:center;font-size:.8rem;color:var(--white-40)">Platformani bepul integratsiya qilish va 1 oylik to'liq test rejimi</p>
+          <div class="stat-number text-gradient" data-i18n="s5.c1Price">Bepul</div>
+          <div class="stat-label" style="margin-bottom:16px" data-i18n="s5.c1Sub">Sinov va Sozlash</div>
+          <p style="text-align:center;font-size:.8rem;color:var(--white-40)" data-i18n="s5.c1Desc">Platformani bepul integratsiya qilish va 1 oylik to'liq test rejimi</p>
         </div>
         <div class="glass-card reveal"
           style="text-align:center;border-color:rgba(59,107,255,.3);box-shadow:0 0 30px rgba(59,107,255,.1)">
           <div
-            style="font-size:.75rem;font-weight:600;letter-spacing:.1em;color:var(--brand-400);text-transform:uppercase;margin-bottom:12px">
+            style="font-size:.75rem;font-weight:600;letter-spacing:.1em;color:var(--brand-400);text-transform:uppercase;margin-bottom:12px"
+            data-i18n="s5.c2Badge">
             &#x2B50; Individual</div>
           <div class="stat-number text-gradient">Custom</div>
-          <div class="stat-label" style="margin-bottom:16px">Shartnomaviy Narx</div>
-          <p style="text-align:center;font-size:.8rem;color:var(--white-40)">O'quvchilar va filiallar soni hamda talablardan kelib chiqib hisoblanadi</p>
+          <div class="stat-label" style="margin-bottom:16px" data-i18n="s5.c2Sub">Shartnomaviy Narx</div>
+          <p style="text-align:center;font-size:.8rem;color:var(--white-40)" data-i18n="s5.c2Desc">O'quvchilar va filiallar soni hamda talablardan kelib chiqib hisoblanadi</p>
         </div>
         <div class="glass-card reveal" style="text-align:center">
           <div
-            style="font-size:.75rem;font-weight:600;letter-spacing:.1em;color:var(--purple-400);text-transform:uppercase;margin-bottom:12px">
+            style="font-size:.75rem;font-weight:600;letter-spacing:.1em;color:var(--purple-400);text-transform:uppercase;margin-bottom:12px"
+            data-i18n="s5.c3Badge">
             Premium xizmat</div>
-          <div class="stat-number text-gradient">Litsenziya</div>
-          <div class="stat-label" style="margin-bottom:16px">Barcha Imkoniyatlar</div>
-          <p style="text-align:center;font-size:.8rem;color:var(--white-40)">Xavfsizlik kafolati, shaxsiy subdomain, API va 24/7 qo'llab-quvvatlash</p>
+          <div class="stat-number text-gradient" data-i18n="s5.c3Price">Litsenziya</div>
+          <div class="stat-label" style="margin-bottom:16px" data-i18n="s5.c3Sub">Barcha Imkoniyatlar</div>
+          <p style="text-align:center;font-size:.8rem;color:var(--white-40)" data-i18n="s5.c3Desc">Xavfsizlik kafolati, shaxsiy subdomain, API va 24/7 qo'llab-quvvatlash</p>
         </div>
       </div>
-    </section>  </section>
+    </section>
 
     <!-- SLIDE 7: TRACTION -->
     <section class="slide" data-slide="6">
-      <span class="slide-number">07 / Traction</span>
-      <h2 class="reveal">Dastlabki <span class="text-gradient">natijalar</span></h2>
-      <p class="reveal">Nukus shahridagi o'quv markazlari bilan pilotaj bosqichi</p>
+      <span class="slide-number" data-i18n="s6.num">07 / Traction</span>
+      <h2 class="reveal" data-i18n="s6.title">Dastlabki <span class="text-gradient">natijalar</span></h2>
+      <p class="reveal" data-i18n="s6.subtitle">Nukus shahridagi o'quv markazlari bilan pilotaj bosqichi</p>
       <div class="grid-4" style="margin-top:28px;margin-bottom:20px">
         <div class="glass-card reveal" style="text-align:center;padding:20px">
           <div class="stat-number text-gradient" style="font-size:2.2rem">—</div>
-          <div class="stat-label">O'quv markazlar</div>
+          <div class="stat-label" data-i18n="s6.s1Label">O'quv markazlar</div>
         </div>
         <div class="glass-card reveal" style="text-align:center;padding:20px">
           <div class="stat-number" style="font-size:2.2rem;color:var(--green-400)">—</div>
-          <div class="stat-label">Talabalar bazada</div>
+          <div class="stat-label" data-i18n="s6.s2Label">Talabalar bazada</div>
         </div>
         <div class="glass-card reveal" style="text-align:center;padding:20px">
           <div class="stat-number" style="font-size:2.2rem;color:var(--purple-400)">—</div>
-          <div class="stat-label">Kunlik faol foydalanish</div>
+          <div class="stat-label" data-i18n="s6.s3Label">Kunlik faol foydalanish</div>
         </div>
         <div class="glass-card reveal" style="text-align:center;padding:20px">
           <div class="stat-number" style="font-size:2.2rem;color:var(--cyan-400)">—</div>
-          <div class="stat-label">NexoGPT so'rovlar</div>
+          <div class="stat-label" data-i18n="s6.s4Label">NexoGPT so'rovlar</div>
         </div>
       </div>
       <div class="traction-grid reveal">
@@ -1136,17 +917,17 @@
         <div class="traction-slot"><span class="slot-icon">&#x1F3EB;</span>Logo 4</div>
         <div class="traction-slot"><span class="slot-icon">&#x1F3EB;</span>Logo 5</div>
       </div>
-      <p class="reveal" style="margin-top:16px;font-size:.8rem;color:var(--white-20);font-style:italic">* Logotiplar va
+      <p class="reveal" style="margin-top:16px;font-size:.8rem;color:var(--white-20);font-style:italic" data-i18n="s6.note">* Logotiplar va
         raqamlar pilotaj natijalariga ko'ra qo'shiladi</p>
     </section>
 
     <!-- SLIDE 8: INVESTMENT -->
     <section class="slide" data-slide="7">
-      <span class="slide-number">08 / Investitsiya</span>
-      <div class="badge reveal"><span class="dot"></span>Pre-Seed Round</div>
-      <h2 class="reveal">Biz so'rayapmiz</h2>
+      <span class="slide-number" data-i18n="s7.num">08 / Investitsiya</span>
+      <div class="badge reveal" data-i18n="s7.badge"><span class="dot"></span>Pre-Seed Round</div>
+      <h2 class="reveal" data-i18n="s7.title">Biz so'rayapmiz</h2>
       <div class="price-amount text-gradient-animated reveal">$30,000</div>
-      <p class="reveal" style="margin-top:8px;margin-bottom:8px">12 oylik reja uchun</p>
+      <p class="reveal" style="margin-top:8px;margin-bottom:8px" data-i18n="s7.subtitle">12 oylik reja uchun</p>
       <div class="invest-bar reveal">
         <div style="width:40%;background:linear-gradient(135deg,var(--brand-500),var(--brand-600))">40%</div>
         <div style="width:25%;background:linear-gradient(135deg,var(--purple-400),#7c3aed)">25%</div>
@@ -1155,51 +936,51 @@
       </div>
       <div class="invest-legend reveal">
         <div class="invest-legend-item">
-          <div class="ldot" style="background:var(--brand-500)"></div>Mahsulot rivojlantirish — $12,000
+          <div class="ldot" style="background:var(--brand-500)"></div><span data-i18n="s7.i1">Mahsulot rivojlantirish — $12,000</span>
         </div>
         <div class="invest-legend-item">
-          <div class="ldot" style="background:var(--purple-400)"></div>Marketing &amp; Sotuvlar — $7,500
+          <div class="ldot" style="background:var(--purple-400)"></div><span data-i18n="s7.i2">Marketing &amp; Sotuvlar — $7,500</span>
         </div>
         <div class="invest-legend-item">
-          <div class="ldot" style="background:var(--cyan-400)"></div>Server &amp; Infra — $6,000
+          <div class="ldot" style="background:var(--cyan-400)"></div><span data-i18n="s7.i3">Server &amp; Infra — $6,000</span>
         </div>
         <div class="invest-legend-item">
-          <div class="ldot" style="background:var(--green-400)"></div>Huquqiy va boshqa — $4,500
+          <div class="ldot" style="background:var(--green-400)"></div><span data-i18n="s7.i4">Huquqiy va boshqa — $4,500</span>
         </div>
       </div>
     </section>
 
     <!-- SLIDE 9: OPEN SOURCE -->
     <section class="slide" data-slide="8">
-      <span class="slide-number">09 / Open Source</span>
+      <span class="slide-number" data-i18n="s8.num">09 / Open Source</span>
       <div class="reveal" style="font-size:4rem;margin-bottom:24px">&#x1F310;</div>
-      <h2 class="reveal">Ochiq <span class="text-gradient">manba kod</span></h2>
-      <p class="reveal">Ilmoz — to'liq ochiq kodli loyiha. Har kim kodni ko'rishi, tekshirishi va hissa qo'shishi
+      <h2 class="reveal" data-i18n="s8.title">Ochiq <span class="text-gradient">manba kod</span></h2>
+      <p class="reveal" data-i18n="s8.subtitle">Ilmoz — to'liq ochiq kodli loyiha. Har kim kodni ko'rishi, tekshirishi va hissa qo'shishi
         mumkin.</p>
       <div class="code-block reveal">github.com/replikox2011/ilmoz-uz</div>
       <div class="grid-3" style="margin-top:32px">
         <div class="glass-card reveal" style="text-align:center;padding:20px">
           <div style="font-size:1.5rem;margin-bottom:8px">&#x269B;&#xFE0F;</div>
           <h3 style="font-size:.95rem">React + TypeScript</h3>
-          <p style="text-align:center;font-size:.8rem">Zamonaviy, tezkor frontend</p>
+          <p style="text-align:center;font-size:.8rem" data-i18n="s8.c1Text">Zamonaviy, tezkor frontend</p>
         </div>
         <div class="glass-card reveal" style="text-align:center;padding:20px">
           <div style="font-size:1.5rem;margin-bottom:8px">&#x1F525;</div>
           <h3 style="font-size:.95rem">Firebase</h3>
-          <p style="text-align:center;font-size:.8rem">Auth, Firestore, Storage</p>
+          <p style="text-align:center;font-size:.8rem" data-i18n="s8.c2Text">Auth, Firestore, Storage</p>
         </div>
         <div class="glass-card reveal" style="text-align:center;padding:20px">
           <div style="font-size:1.5rem;margin-bottom:8px">&#x1F916;</div>
           <h3 style="font-size:.95rem">AI (OpenRouter + Groq)</h3>
-          <p style="text-align:center;font-size:.8rem">NexoGPT: GPT-4o, Llama</p>
+          <p style="text-align:center;font-size:.8rem" data-i18n="s8.c3Text">NexoGPT: GPT-4o, Llama</p>
         </div>
       </div>
     </section>
 
     <!-- SLIDE 10: THANK YOU -->
     <section class="slide thank-you" data-slide="9">
-      <h1 class="text-gradient-animated reveal">Rahmat!</h1>
-      <p class="reveal" style="margin-top:16px;font-size:1.1rem;color:var(--white-60)">Savollaringiz bormi? Biz doimo
+      <h1 class="text-gradient-animated reveal" data-i18n="s9.title">Rahmat!</h1>
+      <p class="reveal" style="margin-top:16px;font-size:1.1rem;color:var(--white-60)" data-i18n="s9.subtitle">Savollaringiz bormi? Biz doimo
         aloqadamiz.</p>
       <div class="contact-row">
         <div class="contact-item reveal">
@@ -1223,9 +1004,344 @@
     <div class="nav-dots" id="navDots"></div>
     <span class="slide-counter" id="slideCounter">1 / 10</span>
     <button class="nav-btn" id="nextBtn" onclick="go(1)">&#8594;</button>
+
+    <!-- Integrated Language Pills -->
+    <div style="display:flex; gap:4px; margin-left:8px; padding-left:12px; border-left:1px solid rgba(255,255,255,0.12);">
+      <button class="lang-pill active" id="btn-en" onclick="setLanguage('en')">EN</button>
+      <button class="lang-pill" id="btn-ru" onclick="setLanguage('ru')">RU</button>
+      <button class="lang-pill" id="btn-uz" onclick="setLanguage('uz')">UZ</button>
+    </div>
   </div>
 
   <script>
+    // ── Translation Dictionary ──────────────────────────────────────────────
+    const i18nData = {
+      en: {
+        "s0.badge": '<span class="dot"></span>Pitch Deck 2026',
+        "s0.subtitle": 'AI-Powered Operating System for Learning Centers',
+        "s0.navHint": '&#8592; &#8594; Use arrow keys to navigate',
+
+        "s1.num": '02 / Problem',
+        "s1.title": 'How are learning centers <span class="text-gradient">managed today?</span>',
+        "s1.p1Title": 'Excel & Paper Notebooks',
+        "s1.p1Text": 'Students, groups, and payments are recorded manually. Many mistakes.',
+        "s1.p2Title": 'Uncontrolled Debts',
+        "s1.p2Text": 'Who owes how much — calculating this takes hours of tedious work.',
+        "s1.p3Title": 'Schedules on Paper',
+        "s1.p3Text": 'Hard to know if rooms are busy or free, and even harder to reschedule.',
+        "s1.p4Title": 'No Real-time Analytics',
+        "s1.p4Text": 'No metrics on financial health, student retention, or teacher performance.',
+
+        "s2.num": '03 / Team',
+        "s2.title": 'Project <span class="text-gradient">Team</span>',
+        "s2.m1Name": 'Abdullaziz Sobirov',
+        "s2.m1Role": 'UI/UX Designer',
+        "s2.m1Text": 'UI/UX Designer responsible for product design, user experience, and visual interfaces.',
+        "s2.m2Name": 'Kamalov Nodirbek',
+        "s2.m2Role": 'CEO & Founder, Full-Stack Dev',
+        "s2.m2Text": 'Full-Stack & AI Developer. Student at Al-Khwarizmi ICT School. Creator of Ilmoz architecture & NexoGPT.',
+        "s2.m3Name": 'Asqar Janabaev',
+        "s2.m3Role": 'Cybersecurity Specialist',
+        "s2.m3Text": 'Cybersecurity Teacher at Muhammad al-Khwarizmi ICT School. System security & data protection advisor.',
+
+        "s3.num": '04 / Solution',
+        "s3.badge": '<span class="dot"></span>All-in-One Platform',
+        "s3.title": '<span class="text-gradient">Ilmoz</span> — Everything in one place',
+        "s3.subtitle": 'A modern, AI-powered operating system for complete learning center management',
+        "s3.f1Title": 'CRM & Student Database',
+        "s3.f1Text": 'All data in one place',
+        "s3.f2Title": 'Finance & Debts',
+        "s3.f2Text": 'Automated billing, debt tracking',
+        "s3.f3Title": 'Schedule & Rooms',
+        "s3.f3Text": 'Visual timetable, conflict detection',
+        "s3.f4Title": 'Analytics & Dashboard',
+        "s3.f4Text": 'Revenue and performance charts',
+        "s3.f5Title": 'NexoGPT — AI Copilot',
+        "s3.f5Text": 'Ask questions in natural language',
+        "s3.f6Title": 'E-Gradebook & Attendance',
+        "s3.f6Text": 'One-click attendance, grades',
+
+        "s4.num": '05 / Competitors',
+        "s4.title": 'Market <span class="text-gradient">Comparison</span>',
+        "s4.subtitle": 'Ilmoz stands out with modern technology and integrated AI',
+        "s4.thFeature": 'Feature',
+        "s4.r1": 'Modern UI/UX',
+        "s4.r2": 'AI Copilot (NexoGPT)',
+        "s4.r3": 'Multi-tenant subdomains',
+        "s4.r4": 'Full Uzbek & RU support',
+        "s4.r5Price": 'Price (per month)',
+        "s4.r5Free": 'Free',
+        "s4.r5Custom": 'Custom Contract',
+
+        "s5.num": '06 / Monetization',
+        "s5.title": 'Business <span class="text-gradient">Model</span>',
+        "s5.subtitle": 'Individual contract pricing. Flexible & tailored partnership',
+        "s5.c1Badge": 'Pilot Stage',
+        "s5.c1Price": 'Free',
+        "s5.c1Sub": 'Trial & Setup',
+        "s5.c1Text": 'Free platform integration and 1-month full trial mode',
+        "s5.c2Badge": '⭐ Individual',
+        "s5.c2Sub": 'Contract Price',
+        "s5.c2Text": 'Calculated based on student volume, branches & custom needs',
+        "s5.c3Badge": 'Premium Service',
+        "s5.c3Price": 'License',
+        "s5.c3Sub": 'All Features',
+        "s5.c3Text": 'Security guarantee, custom subdomain, API & 24/7 support',
+
+        "s6.num": '07 / Traction',
+        "s6.title": 'Early <span class="text-gradient">Results</span>',
+        "s6.subtitle": 'Pilot phase with learning centers in Nukus city',
+        "s6.s1Label": 'Learning centers',
+        "s6.s2Label": 'Students in database',
+        "s6.s3Label": 'Daily active usage',
+        "s6.s4Label": 'NexoGPT queries',
+        "s6.note": '* Logos and numbers will be updated based on pilot outcomes',
+
+        "s7.num": '08 / Investment',
+        "s7.badge": '<span class="dot"></span>Pre-Seed Round',
+        "s7.title": 'We are raising',
+        "s7.subtitle": 'For a 12-month runway',
+        "s7.i1": 'Product Development — $12,000',
+        "s7.i2": 'Marketing & Sales — $7,500',
+        "s7.i3": 'Server & Infrastructure — $6,000',
+        "s7.i4": 'Legal & Co-founders — $4,500',
+
+        "s8.num": '09 / Open Source',
+        "s8.title": 'Open <span class="text-gradient">Source Code</span>',
+        "s8.subtitle": 'Ilmoz is fully open-source. Anyone can view, audit, and contribute to the code.',
+        "s8.c1Text": 'Modern, fast frontend',
+        "s8.c2Text": 'Auth, Firestore, Storage',
+        "s8.c3Text": 'NexoGPT: GPT-4o, Llama',
+
+        "s9.title": 'Thank You!',
+        "s9.subtitle": 'Have questions? We are always in touch.'
+      },
+      ru: {
+        "s0.badge": '<span class="dot"></span>Питч Дек 2026',
+        "s0.subtitle": 'ИИ-операционная система для учебных центров',
+        "s0.navHint": '&#8592; &#8594; Управляйте клавишами со стрелками',
+
+        "s1.num": '02 / Проблема',
+        "s1.title": 'Как сегодня <span class="text-gradient">управляют учебными центрами?</span>',
+        "s1.p1Title": 'Excel и бумажные тетради',
+        "s1.p1Text": 'Студенты, группы и платежи ведутся вручную. Много ошибок.',
+        "s1.p2Title": 'Неконтролируемые долги',
+        "s1.p2Text": 'Кто сколько должен — расчет вручную занимает часы работы.',
+        "s1.p3Title": 'Расписание на бумаге',
+        "s1.p3Text": 'Трудно понять, заняты ли кабинеты, и ещё сложнее менять.',
+        "s1.p4Title": 'Отсутствие аналитики',
+        "s1.p4Text": 'Нет показателей по финансовому состоянию и оттоку учеников.',
+
+        "s2.num": '03 / Команда',
+        "s2.title": 'Команда <span class="text-gradient">проекта</span>',
+        "s2.m1Name": 'Абдуллазиз Собиров',
+        "s2.m1Role": 'UI/UX Дизайнер',
+        "s2.m1Text": 'UI/UX дизайнер. Отвечает за дизайн продукта и интерфейс.',
+        "s2.m2Name": 'Камалов Нодирбек',
+        "s2.m2Role": 'CEO & Founder, Full-Stack Dev',
+        "s2.m2Text": 'Full-Stack и AI-разработчик. Ученик школы им. Аль-Хорезми. Создатель Ilmoz и NexoGPT.',
+        "s2.m3Name": 'Аскар Жанабаев',
+        "s2.m3Role": 'Cybersecurity Specialist',
+        "s2.m3Text": 'Преподаватель кибербезопасности в школе им. Мухаммада аль-Хорезми.',
+
+        "s3.num": '04 / Решение',
+        "s3.badge": '<span class="dot"></span>All-in-One Платформа',
+        "s3.title": '<span class="text-gradient">Ilmoz</span> — всё в одном месте',
+        "s3.subtitle": 'Современная ИИ-операционная система для полного управления учебным центром',
+        "s3.f1Title": 'CRM и база студентов',
+        "s3.f1Text": 'Все данные в одном месте',
+        "s3.f2Title": 'Финансы и долги',
+        "s3.f2Text": 'Автоматический учет оплат, контроль долгов',
+        "s3.f3Title": 'Расписание и кабинеты',
+        "s3.f3Text": 'Визуальный график, устранение накладок',
+        "s3.f4Title": 'Аналитика и дашборд',
+        "s3.f4Text": 'Графики выручки и успеваемости',
+        "s3.f5Title": 'NexoGPT — ИИ-помощник',
+        "s3.f5Text": 'Задавайте вопросы на естественном языке',
+        "s3.f6Title": 'Эл. журнал и посещаемость',
+        "s3.f6Text": 'Отметка присутствующих в 1 клик',
+
+        "s4.num": '05 / Конкуренты',
+        "s4.title": 'Сравнение <span class="text-gradient">на рынке</span>',
+        "s4.subtitle": 'Ilmoz выделяется современными технологиями и встроенным ИИ',
+        "s4.thFeature": 'Функция',
+        "s4.r1": 'Современный UI/UX',
+        "s4.r2": 'ИИ-ассистент (NexoGPT)',
+        "s4.r3": 'Персональные субдомены',
+        "s4.r4": 'Полный узбекский / русс. язык',
+        "s4.r5Price": 'Цена (в месяц)',
+        "s4.r5Free": 'Бесплатно',
+        "s4.r5Custom": 'Договорная',
+
+        "s5.num": '06 / Монетизация',
+        "s5.title": 'Бизнес-<span class="text-gradient">модель</span>',
+        "s5.subtitle": 'Индивидуальная договорная модель. Гибкое сотрудничество',
+        "s5.c1Badge": 'Пилотный этап',
+        "s5.c1Price": 'Бесплатно',
+        "s5.c1Sub": 'Тест и настройка',
+        "s5.c1Text": 'Бесплатная интеграция и 1 месяц тестового режима',
+        "s5.c2Badge": '⭐ Индивидуальный',
+        "s5.c2Sub": 'Договорная цена',
+        "s5.c2Text": 'Рассчитывается от количества учеников, филиалов и требований',
+        "s5.c3Badge": 'Премиум Лицензия',
+        "s5.c3Price": 'Лицензия',
+        "s5.c3Sub": 'Все возможности',
+        "s5.c3Text": 'Гарантия безопасности, свой субдомен, API и поддержка 24/7',
+
+        "s6.num": '07 / Тракшн',
+        "s6.title": 'Первые <span class="text-gradient">результаты</span>',
+        "s6.subtitle": 'Пилотный этап с учебными центрами в городе Нукус',
+        "s6.s1Label": 'Учебных центров',
+        "s6.s2Label": 'Студентов в базе',
+        "s6.s3Label": 'Ежедневное исп.',
+        "s6.s4Label": 'Запросов в NexoGPT',
+        "s6.note": '* Логотипы и цифры будут дополнены по итогам пилота',
+
+        "s7.num": '08 / Инвестиции',
+        "s7.badge": '<span class="dot"></span>Pre-Seed Round',
+        "s7.title": 'Мы привлекаем',
+        "s7.subtitle": 'На 12-месячный план развития',
+        "s7.i1": 'Разработка продукта — $12,000',
+        "s7.i2": 'Маркетинг и продажи — $7,500',
+        "s7.i3": 'Серверы и инфра — $6,000',
+        "s7.i4": 'Юридические и зарплаты — $4,500',
+
+        "s8.num": '09 / Open Source',
+        "s8.title": 'Открытый <span class="text-gradient">исходный код</span>',
+        "s8.subtitle": 'Ilmoz — проект с открытым исходным кодом. Каждый может изучить и внести вклад.',
+        "s8.c1Text": 'Современный, быстрый фронтенд',
+        "s8.c2Text": 'Auth, Firestore, Storage',
+        "s8.c3Text": 'NexoGPT: GPT-4o, Llama',
+
+        "s9.title": 'Спасибо!',
+        "s9.subtitle": 'Есть вопросы? Мы всегда на связи.'
+      },
+      uz: {
+        "s0.badge": '<span class="dot"></span>Pitch Deck 2026',
+        "s0.subtitle": 'O\'quv markazlar uchun AI operatsion tizim',
+        "s0.navHint": '&#8592; &#8594; tugmalari bilan boshqaring',
+
+        "s1.num": '02 / Muammo',
+        "s1.title": 'O\'quv markazlar bugun <span class="text-gradient">qanday boshqariladi?</span>',
+        "s1.p1Title": 'Excel va daftarlar',
+        "s1.p1Text": 'Talabalar, guruhlar va to\'lovlar qo\'lda yoziladi. Xatolar ko\'p.',
+        "s1.p2Title": 'Qarzlar nazoratdan chiqadi',
+        "s1.p2Text": 'Kim qancha qarzdor — buni hisoblash uchun soatlab vaqt ketadi.',
+        "s1.p3Title": 'Dars jadvali qog\'ozda',
+        "s1.p3Text": 'Xonalar band yoki bo\'sh — bilish qiyin, o\'zgartirish yana qiyinroq.',
+        "s1.p4Title": 'Analitika yo\'q',
+        "s1.p4Text": 'Moliyaviy holat va o\'quvchilar oqimi haqida ko\'rsatkichlar yo\'q.',
+
+        "s2.num": '03 / Jamoa',
+        "s2.title": 'Loyiha <span class="text-gradient">jamoasi</span>',
+        "s2.m1Name": 'Abdullaziz Sobirov',
+        "s2.m1Role": 'UI/UX Designer',
+        "s2.m1Text": 'Foydalanuvchi interfeyslari (UI) va foydalanish tajribasi (UX) dizayneri. Mahsulot dizayni uchun javobgar.',
+        "s2.m2Name": 'Kamalov Nodirbek',
+        "s2.m2Role": 'CEO & Founder, Full-Stack Dev',
+        "s2.m2Text": 'Full-Stack & AI Developer. Al-Xorazmiy maktabi o\'quvchisi. Ilmoz arxitekturasi va NexoGPT yaratuvchisi.',
+        "s2.m3Name": 'Asqar Janabaev',
+        "s2.m3Role": 'Cybersecurity Specialist',
+        "s2.m3Text": 'Muhammad al-Xorazmiy maktabi kiberxavfsizlik o\'qituvchisi. Tizim xavfsizligi va ma\'lumotlar himoyasi bo\'yicha maslahatchi.',
+
+        "s3.num": '04 / Yechim',
+        "s3.badge": '<span class="dot"></span>All-in-One Platform',
+        "s3.title": '<span class="text-gradient">Ilmoz</span> — hamma narsa bitta joyda',
+        "s3.subtitle": 'O\'quv markazini to\'liq boshqarish uchun zamonaviy, AI-kuchli operatsion tizim',
+        "s3.f1Title": 'CRM & Talabalar bazasi',
+        "s3.f1Text": 'Barcha ma\'lumotlar bir joyda',
+        "s3.f2Title": 'Moliya & Qarzlar',
+        "s3.f2Text": 'Avtomatik to\'lov hisobi, qarz nazorati',
+        "s3.f3Title": 'Jadval & Xonalar',
+        "s3.f3Text": 'Vizual jadval, ziddiyatlarni aniqlash',
+        "s3.f4Title": 'Analitika & Dashboard',
+        "s3.f4Text": 'Daromad va samaradorlik grafiklari',
+        "s3.f5Title": 'NexoGPT — AI Yordamchi',
+        "s3.f5Text": 'Tabiiy tilda savollar bering',
+        "s3.f6Title": 'E-Jurnal & Davomat',
+        "s3.f6Text": 'Bir klikda davomat, baholar',
+
+        "s4.num": '05 / Raqobatchilar',
+        "s4.title": 'Bozordagi <span class="text-gradient">taqqoslash</span>',
+        "s4.subtitle": 'Ilmoz zamonaviy texnologiya va AI bilan farqlanadi',
+        "s4.thFeature": 'Xususiyat',
+        "s4.r1": 'Zamonaviy UI/UX',
+        "s4.r2": 'AI Yordamchi (NexoGPT)',
+        "s4.r3": 'Multi-tenant subdomainlar',
+        "s4.r4": 'O\'zbek tilida to\'liq',
+        "s4.r5Price": 'Narxi (oyiga)',
+        "s4.r5Free": 'Bepul',
+        "s4.r5Custom": 'Shartnomaviy',
+
+        "s5.num": '06 / Monetizatsiya',
+        "s5.title": 'Biznes <span class="text-gradient">modeli</span>',
+        "s5.subtitle": 'Individual to\'lov modeli. Moslashuvchan va shartnomaviy hamkorlik',
+        "s5.c1Badge": 'Pilot Bosqichi',
+        "s5.c1Price": 'Bepul',
+        "s5.c1Sub": 'Sinov va Sozlash',
+        "s5.c1Text": 'Platformani bepul integratsiya qilish va 1 oylik to\'liq test rejimi',
+        "s5.c2Badge": '⭐ Individual',
+        "s5.c2Sub": 'Shartnomaviy Narx',
+        "s5.c2Text": 'O\'quvchilar va filiallar soni hamda talablardan kelib chiqib hisoblanadi',
+        "s5.c3Badge": 'Premium xizmat',
+        "s5.c3Price": 'Litsenziya',
+        "s5.c3Sub": 'Barcha Imkoniyatlar',
+        "s5.c3Text": 'Xavfsizlik kafolati, shaxsiy subdomain, API va 24/7 qo\'llab-quvvatlash',
+
+        "s6.num": '07 / Traction',
+        "s6.title": 'Dastlabki <span class="text-gradient">natijalar</span>',
+        "s6.subtitle": 'Nukus shahridagi o\'quv markazlari bilan pilotaj bosqichi',
+        "s6.s1Label": 'O\'quv markazlar',
+        "s6.s2Label": 'Talabalar bazada',
+        "s6.s3Label": 'Kunlik faol foydalanish',
+        "s6.s4Label": 'NexoGPT so\'rovlar',
+        "s6.note": '* Logotiplar va raqamlar pilotaj natijalariga ko\'ra qo\'shiladi',
+
+        "s7.num": '08 / Investitsiya',
+        "s7.badge": '<span class="dot"></span>Pre-Seed Round',
+        "s7.title": 'Biz so\'rayapmiz',
+        "s7.subtitle": '12 oylik reja uchun',
+        "s7.i1": 'Mahsulot rivojlantirish — $12,000',
+        "s7.i2": 'Marketing & Sotuvlar — $7,500',
+        "s7.i3": 'Server & Infra — $6,000',
+        "s7.i4": 'Huquqiy va boshqa — $4,500',
+
+        "s8.num": '09 / Open Source',
+        "s8.title": 'Ochiq <span class="text-gradient">manba kod</span>',
+        "s8.subtitle": 'Ilmoz — to\'liq ochiq kodli loyiha. Har kim kodni ko\'rishi, tekshirishi va hissa qo\'shishi mumkin.',
+        "s8.c1Text": 'Zamonaviy, tezkor frontend',
+        "s8.c2Text": 'Auth, Firestore, Storage',
+        "s8.c3Text": 'NexoGPT: GPT-4o, Llama',
+
+        "s9.title": 'Rahmat!',
+        "s9.subtitle": 'Savollaringiz bormi? Biz doimo aloqadamiz.'
+      }
+    };
+
+    function setLanguage(lang) {
+      if (!i18nData[lang]) return;
+      localStorage.setItem('pitch_lang', lang);
+      document.documentElement.lang = lang;
+
+      // Update active pill button state
+      document.querySelectorAll('.lang-pill').forEach(btn => {
+        btn.classList.toggle('active', btn.id === 'btn-' + lang);
+      });
+
+      // Update text content of data-i18n elements
+      const data = i18nData[lang];
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (data[key]) {
+          el.innerHTML = data[key];
+        }
+      });
+    }
+
+    // Default to English ("en")
+    const initialLang = localStorage.getItem('pitch_lang') || 'en';
+    setLanguage(initialLang);
+
     // Particles
     (function () {
       const c = document.getElementById('particles'), x = c.getContext('2d');
