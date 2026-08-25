@@ -680,6 +680,12 @@
   <div class="deck" id="deck">
     <!-- SLIDE 1: TITLE -->
     <section class="slide active" data-slide="0">
+      <!-- Partner & School Logos (Top Right Corner Header) -->
+      <div class="reveal" style="position: absolute; right: 50px; top: 35px; display: flex; align-items: center; gap: 16px; z-index: 10;">
+        <img src="osce_logo.png" alt="OSCE Logo" style="height: 34px; object-fit: contain; filter: drop-shadow(0 0 10px rgba(59, 107, 255, 0.3)); border-radius: 4px;" />
+        <div style="width: 1px; height: 28px; background: rgba(255, 255, 255, 0.18);"></div>
+        <img src="school_logo.png" alt="School Logo" style="width: 58px; height: 58px; object-fit: contain; filter: drop-shadow(0 0 12px rgba(59, 107, 255, 0.4)); opacity: 0.95;" />
+      </div>
       <div class="badge reveal" data-i18n="s0.badge"><span class="dot"></span>Pitch Deck 2026</div>
       <h1 class="reveal" style="margin-bottom:16px"><span class="text-gradient-animated">Ilmoz</span></h1>
       <p class="subtitle-hero reveal" data-i18n="s0.subtitle">O'quv markazlar uchun AI operatsion tizim</p>
@@ -719,8 +725,15 @@
     <!-- SLIDE 3: TEAM -->
     <section class="slide" data-slide="2">
       <span class="slide-number" data-i18n="s2.num">03 / Jamoa</span>
-      <h2 class="reveal" data-i18n="s2.title" style="margin-top:-90px; margin-bottom:20px; font-weight:800; font-size:clamp(2.5rem, 4.5vw, 3.8rem);">Loyiha <span class="text-gradient">jamoasi</span></h2>
-      <div class="grid-3" style="width:100%; max-width:1020px; gap:24px; align-items:center; margin-top:10px;">
+      <h2 class="reveal" data-i18n="s2.title" style="margin-top:0; margin-bottom:28px; font-weight:800; font-size:clamp(2.5rem, 4.5vw, 3.8rem); text-align:center;">Loyiha <span class="text-gradient">jamoasi</span></h2>
+      
+      <!-- Partner & School Logos (Top Right Corner Header) -->
+      <div class="reveal" style="position: absolute; right: 50px; top: 35px; display: flex; align-items: center; gap: 16px; z-index: 10;">
+        <img src="osce_logo.png" alt="OSCE Logo" style="height: 34px; object-fit: contain; filter: drop-shadow(0 0 10px rgba(59, 107, 255, 0.3)); border-radius: 4px;" />
+        <div style="width: 1px; height: 28px; background: rgba(255, 255, 255, 0.18);"></div>
+        <img src="school_logo.png" alt="School Logo" style="width: 58px; height: 58px; object-fit: contain; filter: drop-shadow(0 0 12px rgba(59, 107, 255, 0.4)); opacity: 0.95;" />
+      </div>
+      <div class="grid-3" style="width:100%; max-width:1020px; gap:24px; align-items:center; justify-content:center; margin:0 auto;">
         <!-- Azizbek Kalbaev -->
         <div class="glass-card reveal" style="display:flex; flex-direction:column; align-items:center; text-align:center; padding:24px 16px; min-height:300px; justify-content:center;">
           <div class="team-avatar" style="width:70px; height:70px; font-size:24px; margin-bottom:12px; background:linear-gradient(135deg, #10b981, var(--brand-500)); border-color:#10b981; overflow:hidden;">
@@ -809,55 +822,103 @@
     <section class="slide" data-slide="4">
       <span class="slide-number" data-i18n="s4.num">05 / Raqobatchilar</span>
       <h2 class="reveal" data-i18n="s4.title">Bozordagi <span class="text-gradient">taqqoslash</span></h2>
-      <p class="reveal" data-i18n="s4.subtitle">Ilmoz zamonaviy texnologiya va AI bilan farqlanadi</p>
-      <table class="comp-table reveal">
+      <p class="reveal" style="margin-bottom:18px;" data-i18n="s4.subtitle">Ilmoz zamonaviy texnologiya, NexoGPT AI va Telegram Mini App bilan farqlanadi</p>
+      
+      <table class="comp-table reveal" style="width:100%; max-width:980px;">
         <thead>
           <tr>
-            <th data-i18n="s4.thFeature">Xususiyat</th>
-            <th>Excel</th>
-            <th>Eduon</th>
-            <th>Modme</th>
-            <th style="color:var(--brand-400)">Ilmoz</th>
+            <th data-i18n="s4.thFeature">Xususiyat / Imkoniyat</th>
+            <th>Modme (modme.uz)</th>
+            <th>AlfaCRM</th>
+            <th>Soff CRM</th>
+            <th>EducationCRM</th>
+            <th style="color:var(--brand-300); background: rgba(59,107,255,0.2); border-top-left-radius: 12px; border-top-right-radius: 12px;">★ Ilmoz.uz</th>
           </tr>
         </thead>
         <tbody>
           <tr>
-            <td data-i18n="s4.r1">Zamonaviy UI/UX</td>
+            <td data-i18n="s4.r1">Zamonaviy UI/UX &amp; Interfeys</td>
+            <td><span class="check">&#x2713;</span></td>
             <td><span class="cross">&#x2715;</span></td>
-            <td><span class="check">&#x2713;</span></td>
-            <td><span class="check">&#x2713;</span></td>
-            <td><span class="check">&#x2713;</span></td>
+            <td><span class="cross">&#x2715;</span></td>
+            <td><span class="cross">&#x2715;</span></td>
+            <td style="background: rgba(59,107,255,0.08);"><span class="check">&#x2713; Glassmorphism</span></td>
           </tr>
           <tr>
             <td data-i18n="s4.r2">AI Yordamchi (NexoGPT)</td>
             <td><span class="cross">&#x2715;</span></td>
             <td><span class="cross">&#x2715;</span></td>
             <td><span class="cross">&#x2715;</span></td>
-            <td><span class="check">&#x2713;</span></td>
+            <td><span class="cross">&#x2715;</span></td>
+            <td style="background: rgba(59,107,255,0.08);"><span class="check">&#x2713; Vstroyenniy AI</span></td>
           </tr>
           <tr>
-            <td data-i18n="s4.r3">Multi-tenant subdomainlar</td>
+            <td data-i18n="s4.r3">Telegram Mini App (1-Click SDK)</td>
+            <td><span class="cross">&#x2715; (Faqat Bot)</span></td>
             <td><span class="cross">&#x2715;</span></td>
             <td><span class="cross">&#x2715;</span></td>
-            <td><span class="check">&#x2713;</span></td>
-            <td><span class="check">&#x2713;</span></td>
+            <td><span class="cross">&#x2715;</span></td>
+            <td style="background: rgba(59,107,255,0.08);"><span class="check">&#x2713; Mini App SDK</span></td>
           </tr>
           <tr>
-            <td data-i18n="s4.r4">O'zbek tilida to'liq</td>
+            <td data-i18n="s4.r4">Multi-tenant subdomainlar</td>
+            <td><span class="cross">&#x2715;</span></td>
+            <td><span class="check">&#x2713;</span></td>
+            <td><span class="cross">&#x2715;</span></td>
+            <td><span class="cross">&#x2715;</span></td>
+            <td style="background: rgba(59,107,255,0.08);"><span class="check">&#x2713; Avto Subdomain</span></td>
+          </tr>
+          <tr>
+            <td data-i18n="s4.r5">Click &amp; Payme integratsiya</td>
+            <td><span class="check">&#x2713;</span></td>
             <td><span class="cross">&#x2715;</span></td>
             <td><span class="check">&#x2713;</span></td>
             <td><span class="check">&#x2713;</span></td>
-            <td><span class="check">&#x2713;</span></td>
+            <td style="background: rgba(59,107,255,0.08);"><span style="color:#f59e0b;">🟡 Roadmap Q4</span></td>
+          </tr>
+          <tr>
+            <td data-i18n="s4.r6">Til qo'llab-quvvatlash</td>
+            <td><span class="check">&#x2713; UZ / RU</span></td>
+            <td><span class="cross">&#x2715; RU / EN</span></td>
+            <td><span class="check">&#x2713; UZ / RU</span></td>
+            <td><span class="check">&#x2713; UZ / RU</span></td>
+            <td style="background: rgba(59,107,255,0.08);"><span class="check">&#x2713; UZ/QR/RU/EN</span></td>
           </tr>
           <tr class="highlight-row">
-            <td data-i18n="s4.r5Price">Narxi (oyiga)</td>
-            <td data-i18n="s4.r5Free">Bepul</td>
-            <td>~$50</td>
-            <td>~$100+</td>
-            <td data-i18n="s4.r5Custom">Shartnomaviy</td>
+            <td data-i18n="s4.r7Price">Narx siyosati (oyiga)</td>
+            <td>~$50 - $150+</td>
+            <td>~$80 - $200+</td>
+            <td>Litsenziya / $40</td>
+            <td>Dastur / Custom</td>
+            <td style="background: rgba(59,107,255,0.2); color: var(--brand-300);" data-i18n="s4.r5Custom">Shartnomaviy / Hamyonbop</td>
           </tr>
         </tbody>
       </table>
+
+      <!-- 3 Key Moats Grid -->
+      <div class="grid-3 reveal" style="width:100%; max-width:980px; gap:14px; margin-top:16px;">
+        <div class="glass-card" style="padding:12px 16px; text-align:left; display:flex; align-items:center; gap:10px;">
+          <div style="font-size:1.5rem; flex-shrink:0;">🧠</div>
+          <div>
+            <div style="font-size:0.82rem; font-weight:700; color:var(--white);" data-i18n="s4.m1Title">NexoGPT AI Yordamchi</div>
+            <div style="font-size:0.72rem; color:var(--white-60);" data-i18n="s4.m1Text">Tabiiy tilda hisobot va tahlillar</div>
+          </div>
+        </div>
+        <div class="glass-card" style="padding:12px 16px; text-align:left; display:flex; align-items:center; gap:10px;">
+          <div style="font-size:1.5rem; flex-shrink:0;">📱</div>
+          <div>
+            <div style="font-size:0.82rem; font-weight:700; color:var(--white);" data-i18n="s4.m2Title">Telegram Mini App</div>
+            <div style="font-size:0.72rem; color:var(--white-60);" data-i18n="s4.m2Text">Ilova yuklamay 1-klikda kirish</div>
+          </div>
+        </div>
+        <div class="glass-card" style="padding:12px 16px; text-align:left; display:flex; align-items:center; gap:10px;">
+          <div style="font-size:1.5rem; flex-shrink:0;">🌐</div>
+          <div>
+            <div style="font-size:0.82rem; font-weight:700; color:var(--white);" data-i18n="s4.m3Title">Tezkor Subdomain</div>
+            <div style="font-size:0.72rem; color:var(--white-60);" data-i18n="s4.m3Text">Har bir markaz uchun shaxsiy brend</div>
+          </div>
+        </div>
+      </div>
     </section>
 
     <!-- SLIDE 6: MONETIZATION -->
@@ -936,59 +997,32 @@
       <span class="slide-number" data-i18n="s7.num">08 / Investitsiya</span>
       <div class="badge reveal" data-i18n="s7.badge"><span class="dot"></span>Pre-Seed Round</div>
       <h2 class="reveal" data-i18n="s7.title">Biz so'rayapmiz</h2>
-      <div class="price-amount text-gradient-animated reveal">$30,000</div>
+      <div class="price-amount text-gradient-animated reveal">$45,000</div>
       <p class="reveal" style="margin-top:8px;margin-bottom:8px" data-i18n="s7.subtitle">12 oylik reja uchun</p>
       <div class="invest-bar reveal">
-        <div style="width:40%;background:linear-gradient(135deg,var(--brand-500),var(--brand-600))">40%</div>
-        <div style="width:25%;background:linear-gradient(135deg,var(--purple-400),#7c3aed)">25%</div>
-        <div style="width:20%;background:linear-gradient(135deg,var(--cyan-400),#06b6d4)">20%</div>
-        <div style="width:15%;background:linear-gradient(135deg,var(--green-400),#059669)">15%</div>
+        <div style="width:36%;background:linear-gradient(135deg,var(--brand-500),var(--brand-600))">36%</div>
+        <div style="width:30%;background:linear-gradient(135deg,var(--purple-400),#7c3aed)">30%</div>
+        <div style="width:22%;background:linear-gradient(135deg,var(--cyan-400),#06b6d4)">22%</div>
+        <div style="width:12%;background:linear-gradient(135deg,var(--green-400),#059669)">12%</div>
       </div>
       <div class="invest-legend reveal">
         <div class="invest-legend-item">
-          <div class="ldot" style="background:var(--brand-500)"></div><span data-i18n="s7.i1">Mahsulot rivojlantirish — $12,000</span>
+          <div class="ldot" style="background:var(--brand-500)"></div><span data-i18n="s7.i1">Marketing &amp; Sotuvlar — $16,000</span>
         </div>
         <div class="invest-legend-item">
-          <div class="ldot" style="background:var(--purple-400)"></div><span data-i18n="s7.i2">Marketing &amp; Sotuvlar — $7,500</span>
+          <div class="ldot" style="background:var(--purple-400)"></div><span data-i18n="s7.i2">AI, Server &amp; Infra — $13,300</span>
         </div>
         <div class="invest-legend-item">
-          <div class="ldot" style="background:var(--cyan-400)"></div><span data-i18n="s7.i3">Server &amp; Infra — $6,000</span>
+          <div class="ldot" style="background:var(--cyan-400)"></div><span data-i18n="s7.i3">Jamoa va maoshlar — $10,000</span>
         </div>
         <div class="invest-legend-item">
-          <div class="ldot" style="background:var(--green-400)"></div><span data-i18n="s7.i4">Huquqiy va boshqa — $4,500</span>
+          <div class="ldot" style="background:var(--green-400)"></div><span data-i18n="s7.i4">Zahira fondi &amp; Legal — $5,700</span>
         </div>
       </div>
     </section>
 
-    <!-- SLIDE 9: OPEN SOURCE -->
-    <section class="slide" data-slide="8">
-      <span class="slide-number" data-i18n="s8.num">09 / Open Source</span>
-      <div class="reveal" style="font-size:4rem;margin-bottom:24px">&#x1F310;</div>
-      <h2 class="reveal" data-i18n="s8.title">Ochiq <span class="text-gradient">manba kod</span></h2>
-      <p class="reveal" data-i18n="s8.subtitle">Ilmoz — to'liq ochiq kodli loyiha. Har kim kodni ko'rishi, tekshirishi va hissa qo'shishi
-        mumkin.</p>
-      <div class="code-block reveal">github.com/replikox2011/ilmoz-uz</div>
-      <div class="grid-3" style="margin-top:32px">
-        <div class="glass-card reveal" style="text-align:center;padding:20px">
-          <div style="font-size:1.5rem;margin-bottom:8px">&#x269B;&#xFE0F;</div>
-          <h3 style="font-size:.95rem">React + TypeScript</h3>
-          <p style="text-align:center;font-size:.8rem" data-i18n="s8.c1Text">Zamonaviy, tezkor frontend</p>
-        </div>
-        <div class="glass-card reveal" style="text-align:center;padding:20px">
-          <div style="font-size:1.5rem;margin-bottom:8px">&#x1F525;</div>
-          <h3 style="font-size:.95rem">Firebase</h3>
-          <p style="text-align:center;font-size:.8rem" data-i18n="s8.c2Text">Auth, Firestore, Storage</p>
-        </div>
-        <div class="glass-card reveal" style="text-align:center;padding:20px">
-          <div style="font-size:1.5rem;margin-bottom:8px">&#x1F916;</div>
-          <h3 style="font-size:.95rem">AI (OpenRouter + Groq)</h3>
-          <p style="text-align:center;font-size:.8rem" data-i18n="s8.c3Text">NexoGPT: GPT-4o, Llama</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- SLIDE 10: THANK YOU -->
-    <section class="slide thank-you" data-slide="9">
+    <!-- SLIDE 9: THANK YOU -->
+    <section class="slide thank-you" data-slide="8">
       <h1 class="text-gradient-animated reveal" data-i18n="s9.title">Rahmat!</h1>
       <p class="reveal" style="margin-top:16px;font-size:1.1rem;color:var(--white-60)" data-i18n="s9.subtitle">Savollaringiz bormi? Biz doimo
         aloqadamiz.</p>
@@ -1073,15 +1107,23 @@
 
         "s4.num": '05 / Competitors',
         "s4.title": 'Market <span class="text-gradient">Comparison</span>',
-        "s4.subtitle": 'Ilmoz stands out with modern technology and integrated AI',
-        "s4.thFeature": 'Feature',
-        "s4.r1": 'Modern UI/UX',
-        "s4.r2": 'AI Copilot (NexoGPT)',
-        "s4.r3": 'Multi-tenant subdomains',
-        "s4.r4": 'Full Uzbek & RU support',
-        "s4.r5Price": 'Price (per month)',
-        "s4.r5Free": 'Free',
-        "s4.r5Custom": 'Custom Contract',
+        "s4.subtitle": 'Ilmoz stands out with NexoGPT AI, Telegram Mini App & Local Pricing',
+        "s4.thFeature": 'Feature / Capability',
+        "s4.r1": 'Modern UI/UX & Speed',
+        "s4.r2": 'AI Assistant (NexoGPT)',
+        "s4.r3": 'Telegram Mini App (1-Click SDK)',
+        "s4.r4": 'Multi-tenant Subdomains',
+        "s4.r5": 'Click & Payme Integration',
+        "s4.r6": 'Language Support',
+        "s4.r7Price": 'Pricing Policy (Monthly)',
+        "s4.r5Free": 'Free (High Manual Losses)',
+        "s4.r5Custom": 'Flexible / Custom',
+        "s4.m1Title": 'NexoGPT AI Copilot',
+        "s4.m1Text": 'Natural language reports & insights',
+        "s4.m2Title": 'Telegram Mini App',
+        "s4.m2Text": '1-click access without app downloads',
+        "s4.m3Title": 'Instant Subdomain',
+        "s4.m3Text": 'Custom branding for every center',
 
         "s5.num": '06 / Monetization',
         "s5.title": 'Business <span class="text-gradient">Model</span>',
@@ -1111,17 +1153,10 @@
         "s7.badge": '<span class="dot"></span>Pre-Seed Round',
         "s7.title": 'We are raising',
         "s7.subtitle": 'For a 12-month runway',
-        "s7.i1": 'Product Development — $12,000',
-        "s7.i2": 'Marketing & Sales — $7,500',
-        "s7.i3": 'Server & Infrastructure — $6,000',
-        "s7.i4": 'Legal & Co-founders — $4,500',
-
-        "s8.num": '09 / Open Source',
-        "s8.title": 'Open <span class="text-gradient">Source Code</span>',
-        "s8.subtitle": 'Ilmoz is fully open-source. Anyone can view, audit, and contribute to the code.',
-        "s8.c1Text": 'Modern, fast frontend',
-        "s8.c2Text": 'Auth, Firestore, Storage',
-        "s8.c3Text": 'NexoGPT: GPT-4o, Llama',
+        "s7.i1": 'Marketing & Sales — $16,000',
+        "s7.i2": 'AI, Infra & Tools — $13,300',
+        "s7.i3": 'Team & Operations — $10,000',
+        "s7.i4": 'Reserve Fund & Legal — $5,700',
 
         "s9.title": 'Thank You!',
         "s9.subtitle": 'Have questions? We are always in touch.'
@@ -1173,15 +1208,23 @@
 
         "s4.num": '05 / Конкуренты',
         "s4.title": 'Сравнение <span class="text-gradient">на рынке</span>',
-        "s4.subtitle": 'Ilmoz выделяется современными технологиями и встроенным ИИ',
-        "s4.thFeature": 'Функция',
-        "s4.r1": 'Современный UI/UX',
+        "s4.subtitle": 'Ilmoz выделяется ИИ-ассистентом NexoGPT, Telegram Mini App и гибкими ценами',
+        "s4.thFeature": 'Функция / Возможность',
+        "s4.r1": 'Современный UI/UX и скорость',
         "s4.r2": 'ИИ-ассистент (NexoGPT)',
-        "s4.r3": 'Персональные субдомены',
-        "s4.r4": 'Полный узбекский / русс. язык',
-        "s4.r5Price": 'Цена (в месяц)',
-        "s4.r5Free": 'Бесплатно',
-        "s4.r5Custom": 'Договорная',
+        "s4.r3": 'Telegram Mini App (1-Click SDK)',
+        "s4.r4": 'Персональные субдомены',
+        "s4.r5": 'Интеграция Click и Payme',
+        "s4.r6": 'Языковая поддержка',
+        "s4.r7Price": 'Ценовая политика (в месяц)',
+        "s4.r5Free": 'Бесплатно (Потери ручного учета)',
+        "s4.r5Custom": 'Договорная / Доступная',
+        "s4.m1Title": 'ИИ-ассистент NexoGPT',
+        "s4.m1Text": 'Аналитика и отчеты на родном языке',
+        "s4.m2Title": 'Telegram Mini App',
+        "s4.m2Text": 'Вход в 1 клик без скачивания приложений',
+        "s4.m3Title": 'Быстрый субдомен',
+        "s4.m3Text": 'Персональный бренд для каждого центра',
 
         "s5.num": '06 / Монетизация',
         "s5.title": 'Бизнес-<span class="text-gradient">модель</span>',
@@ -1211,17 +1254,10 @@
         "s7.badge": '<span class="dot"></span>Pre-Seed Round',
         "s7.title": 'Мы привлекаем',
         "s7.subtitle": 'На 12-месячный план развития',
-        "s7.i1": 'Разработка продукта — $12,000',
-        "s7.i2": 'Маркетинг и продажи — $7,500',
-        "s7.i3": 'Серверы и инфра — $6,000',
-        "s7.i4": 'Юридические и зарплаты — $4,500',
-
-        "s8.num": '09 / Open Source',
-        "s8.title": 'Открытый <span class="text-gradient">исходный код</span>',
-        "s8.subtitle": 'Ilmoz — проект с открытым исходным кодом. Каждый может изучить и внести вклад.',
-        "s8.c1Text": 'Современный, быстрый фронтенд',
-        "s8.c2Text": 'Auth, Firestore, Storage',
-        "s8.c3Text": 'NexoGPT: GPT-4o, Llama',
+        "s7.i1": 'Маркетинг и продажи — $16,000',
+        "s7.i2": 'AI, Серверы и Инфра — $13,300',
+        "s7.i3": 'Команда и зарплаты — $10,000',
+        "s7.i4": 'Резервный фонд и Юридические — $5,700',
 
         "s9.title": 'Спасибо!',
         "s9.subtitle": 'Есть вопросы? Мы всегда на связи.'
@@ -1273,15 +1309,23 @@
 
         "s4.num": '05 / Raqobatchilar',
         "s4.title": 'Bozordagi <span class="text-gradient">taqqoslash</span>',
-        "s4.subtitle": 'Ilmoz zamonaviy texnologiya va AI bilan farqlanadi',
-        "s4.thFeature": 'Xususiyat',
-        "s4.r1": 'Zamonaviy UI/UX',
+        "s4.subtitle": 'Ilmoz zamonaviy texnologiya, NexoGPT AI va Telegram Mini App bilan farqlanadi',
+        "s4.thFeature": 'Xususiyat / Imkoniyat',
+        "s4.r1": 'Zamonaviy UI/UX & Interfeys',
         "s4.r2": 'AI Yordamchi (NexoGPT)',
-        "s4.r3": 'Multi-tenant subdomainlar',
-        "s4.r4": 'O\'zbek tilida to\'liq',
-        "s4.r5Price": 'Narxi (oyiga)',
-        "s4.r5Free": 'Bepul',
-        "s4.r5Custom": 'Shartnomaviy',
+        "s4.r3": 'Telegram Mini App (1-Click SDK)',
+        "s4.r4": 'Multi-tenant subdomainlar',
+        "s4.r5": 'Click & Payme integratsiya',
+        "s4.r6": 'Til qo\'llab-quvvatlash',
+        "s4.r7Price": 'Narx siyosati (oyiga)',
+        "s4.r5Free": 'Bepul (Yo\'qotish ko\'p)',
+        "s4.r5Custom": 'Shartnomaviy / Hamyonbop',
+        "s4.m1Title": 'NexoGPT AI Yordamchi',
+        "s4.m1Text": 'Tabiiy tilda hisobot va tahlillar',
+        "s4.m2Title": 'Telegram Mini App',
+        "s4.m2Text": 'Ilova yuklamay 1-klikda kirish',
+        "s4.m3Title": 'Tezkor Subdomain',
+        "s4.m3Text": 'Har bir markaz uchun shaxsiy brend',
 
         "s5.num": '06 / Monetizatsiya',
         "s5.title": 'Biznes <span class="text-gradient">modeli</span>',
@@ -1311,17 +1355,10 @@
         "s7.badge": '<span class="dot"></span>Pre-Seed Round',
         "s7.title": 'Biz so\'rayapmiz',
         "s7.subtitle": '12 oylik reja uchun',
-        "s7.i1": 'Mahsulot rivojlantirish — $12,000',
-        "s7.i2": 'Marketing & Sotuvlar — $7,500',
-        "s7.i3": 'Server & Infra — $6,000',
-        "s7.i4": 'Huquqiy va boshqa — $4,500',
-
-        "s8.num": '09 / Open Source',
-        "s8.title": 'Ochiq <span class="text-gradient">manba kod</span>',
-        "s8.subtitle": 'Ilmoz — to\'liq ochiq kodli loyiha. Har kim kodni ko\'rishi, tekshirishi va hissa qo\'shishi mumkin.',
-        "s8.c1Text": 'Zamonaviy, tezkor frontend',
-        "s8.c2Text": 'Auth, Firestore, Storage',
-        "s8.c3Text": 'NexoGPT: GPT-4o, Llama',
+        "s7.i1": 'Marketing & Sotuvlar — $16,000',
+        "s7.i2": 'AI, Server & Infra — $13,300',
+        "s7.i3": 'Jamoa va maoshlar — $10,000',
+        "s7.i4": 'Zahira fondi & Legal — $5,700',
 
         "s9.title": 'Rahmat!',
         "s9.subtitle": 'Savollaringiz bormi? Biz doimo aloqadamiz.'
